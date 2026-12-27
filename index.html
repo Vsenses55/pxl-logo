@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PXL</title>
+<meta name="description" content="PXL animated logo">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#faf5eb">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light}
+html,body{height:100%;margin:0;background:#faf5eb}
+body{display:grid;place-items:center;overflow:hidden}
+/* 1920x1080 stage: scales to fit the window, always centered, never distorted */
+#pxl{display:block;width:min(100vw,calc(100vh*16/9));width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9}
+#pxl .guides path{fill:none;stroke:#515050;stroke-width:1;vector-effect:non-scaling-stroke;opacity:.16}
+#pxl .ink path{fill:none;stroke-width:16.4;stroke-linecap:round;stroke-linejoin:round}
+#pxl .hit{fill:none;pointer-events:all}
+</style>
+</head>
+<body>
+<svg id="pxl" viewBox="0 0 1920 1080" role="img" aria-label="PXL">
+  <defs>
+    <!-- Shapes from PXL_Animation_Claude.ai: MOTION PATHS and LOGO layers -->
+    <clipPath id="c-x-k"><path d="M915.17 579.71L920.3 584.85C921.34 585.88 923.01 585.88 924.04 584.85L958.14 550.75C959.18 549.71 959.18 548.04 958.14 547.01L953.01 541.88C951.98 540.84 950.3 540.84 949.27 541.88L915.17 575.98C914.14 577.01 914.14 578.68 915.17 579.71"/></clipPath>
+    <clipPath id="c-x-g"><path d="M961.88 533L967.02 538.14C968.05 539.17 969.73 539.17 970.76 538.14L1004.86 504.03C1005.89 503 1005.89 501.33 1004.86 500.3L999.72 495.16C998.69 494.12 997.02 494.12 995.98 495.16L961.88 529.26C960.85 530.29 960.85 531.96 961.88 533"/></clipPath>
+    <clipPath id="c-x-r"><path d="M920.3 495.16L915.17 500.3C914.13 501.33 914.13 503 915.17 504.03L949.27 538.14C950.3 539.17 951.98 539.17 953.01 538.14L958.14 533C959.18 531.97 959.18 530.29 958.14 529.26L924.04 495.16C923.01 494.12 921.34 494.12 920.3 495.16"/></clipPath>
+    <clipPath id="c-x-b"><path d="M967.02 541.88L961.88 547.01C960.85 548.04 960.85 549.71 961.88 550.75L995.99 584.85C997.02 585.88 998.69 585.88 999.72 584.85L1004.86 579.71C1005.89 578.68 1005.89 577.01 1004.86 575.98L970.76 541.88C969.73 540.84 968.05 540.84 967.02 541.88"/></clipPath>
+    <clipPath id="c-l"><path d="M1067.7 586.19C1066.79 586.19 1066.05 585.45 1066.05 584.54L1066.05 495.48C1066.05 494.57 1066.79 493.83 1067.7 493.83L1076.95 493.83C1077.86 493.83 1078.61 494.57 1078.61 495.48L1078.61 573.98L1143.73 573.98C1144.64 573.98 1145.38 574.72 1145.38 575.63L1145.38 584.54C1145.38 585.45 1144.64 586.19 1143.73 586.19Z"/></clipPath>
+    <clipPath id="c-p"><path d="M853.2 501.84C847.86 496.66 840.41 493.8 832.21 493.8L783.95 493.8C782.48 493.8 781.3 494.98 781.3 496.43L781.3 503.96C781.3 505.42 782.48 506.61 783.95 506.61L793.82 506.61L793.82 506.59L832.21 506.59C836.59 506.59 840.68 508.25 843.75 511.25C846.82 514.27 848.52 518.32 848.52 522.68C848.64 527.3 846.84 531.86 843.59 535.2C840.56 538.3 836.62 540 832.47 540L793.82 540L793.82 540L783.95 540C782.48 540 781.3 541.18 781.3 542.64L781.3 583.57C781.3 585.02 782.48 586.21 783.95 586.21L791.45 586.21C792.9 586.21 794.09 585.02 794.09 583.56L794.09 552.8L831.14 552.8C839.34 552.8 847.04 549.59 852.82 543.77C858.52 538.02 861.63 530.43 861.57 522.39C861.52 514.34 858.54 507.04 853.2 501.84"/></clipPath>
+    <clipPath id="c-ring-k"><path d="M961.88 622.69L968.89 615.69L997.86 586.72L997.91 586.66L1004.86 579.71C1005.89 578.68 1005.89 577.01 1004.86 575.98L970.76 541.88C969.73 540.84 968.05 540.84 967.02 541.88L961.88 547.01C960.85 548.04 960.85 549.72 961.88 550.75L987.11 575.98C988.14 577.01 988.14 578.68 987.11 579.71L961.88 604.94C960.85 605.98 959.18 605.98 958.14 604.94L932.92 579.71C931.89 578.68 931.89 577.01 932.92 575.98L958.14 550.75C959.18 549.72 959.18 548.04 958.14 547.01L953.01 541.88C951.98 540.84 950.3 540.84 949.27 541.88L915.17 575.98C914.14 577.01 914.14 578.68 915.17 579.71L922.17 586.72L958.14 622.69C959.18 623.73 960.85 623.73 961.88 622.69"/></clipPath>
+    <clipPath id="c-ring-r"><path d="M877.33 541.87L884.33 548.88L920.3 584.85C921.34 585.88 923.01 585.88 924.04 584.85L958.14 550.74C959.18 549.71 959.18 548.04 958.14 547.01L953.01 541.87C951.98 540.84 950.3 540.84 949.27 541.87L924.04 567.1C923.01 568.13 921.34 568.13 920.3 567.1L895.08 541.87C894.04 540.84 894.04 539.16 895.08 538.13L920.3 512.9C921.34 511.87 923.01 511.87 924.04 512.9L949.27 538.13C950.3 539.16 951.98 539.16 953.01 538.13L958.14 532.99C959.18 531.96 959.18 530.29 958.14 529.25L924.04 495.15C923.01 494.12 921.34 494.12 920.3 495.15L877.33 538.13C876.29 539.16 876.29 540.84 877.33 541.87"/></clipPath>
+    <clipPath id="c-ring-b"><path d="M1042.7 538.14L1006.67 502.11L999.72 495.16C998.69 494.13 997.02 494.13 995.98 495.16L961.88 529.27C960.85 530.3 960.85 531.97 961.88 533L967.02 538.14C968.05 539.17 969.73 539.17 970.76 538.14L995.98 512.91C997.02 511.88 998.69 511.88 999.72 512.91L1024.95 538.14C1025.98 539.17 1025.98 540.84 1024.95 541.88L999.72 567.11C998.69 568.14 997.02 568.14 995.98 567.11L970.76 541.88C969.73 540.84 968.05 540.84 967.02 541.88L961.88 547.02C960.85 548.05 960.85 549.72 961.88 550.75L995.98 584.86C997.02 585.89 998.69 585.89 999.72 584.86L1006.73 577.85L1042.7 541.88C1043.73 540.84 1043.73 539.17 1042.7 538.14"/></clipPath>
+    <clipPath id="c-ring-g"><path d="M958.14 457.32L951.14 464.32L922.17 493.29L922.11 493.35L915.17 500.3C914.14 501.33 914.14 503 915.17 504.03L949.27 538.14C950.3 539.17 951.98 539.17 953.01 538.14L958.14 533C959.18 531.96 959.18 530.29 958.14 529.26L932.92 504.03C931.89 503 931.89 501.33 932.92 500.3L958.14 475.07C959.18 474.04 960.85 474.04 961.88 475.07L987.11 500.3C988.14 501.33 988.14 503 987.11 504.03L961.88 529.26C960.85 530.29 960.85 531.96 961.88 533L967.02 538.14C968.05 539.17 969.73 539.17 970.76 538.14L1004.86 504.03C1005.89 503 1005.89 501.33 1004.86 500.3L961.88 457.32C960.85 456.29 959.18 456.29 958.14 457.32"/></clipPath>
+  </defs>
+  <g class="guides"></g>
+  <g class="ink"></g>
+  <!-- Hover area: the logo plus a small margin -->
+  <rect class="hit" x="761" y="474" width="404" height="132"/>
+</svg>
+<script>
+const PXL = (() => {
+  // ---------- Settings ----------
+  const opts = {
+    guides: true,      // draw the Illustrator LINES layer as a lead-in; false = same as the mp4
+    leadIn: 1.0,       // seconds of guide drawing before the first color appears
+    hover: true,       // hovering or tapping the logo replays the letters
+    speed: 1,
+  };
+  const FPS = 30000 / 1001;                 // the reference video's frame rate
+  const K = '#222222', R = '#ec4137', G = '#34a855', B = '#4388f0';
+
+  // ---------- Timing, in frames of the reference video ----------
+  const TRAVEL = 11.8, TAIL = 5.1;             // a stroke's travel time; how far its tail trails its head
+  const LETTERS = 43.3, DRAW = 20.9;        // when P, X and L start drawing, and for how long
+  const SETTLE = 60, END = 69;              // the last few pixels ease the round tips into square ends
+
+  const PULL = 11;                          // on hover: how long the letters take to clear before they replay
+
+  // Every stroke follows a centerline and is clipped to its Illustrator shape.
+  // from/to: distance along the centerline at the start and end of the move.
+  const travel = (id, color, at, d) => ({ id, color, at, d, dur: TRAVEL, tail: TAIL, from: 3.2, to: 192, ease: [.33, 0, .67, 1] });
+  const draw = (id, color, d, from, to, fill, ease) => ({ id, color, at: LETTERS, d, dur: DRAW, from, to, fill, ease });
+  const SOFT = [.35, 0, .07, 1];
+  const strokes = [
+    travel('ring-r', R, .2,  'M953.4 533.4L922.16 502.16L884.32 540L922.16 577.84L953.4 546.6'),
+    travel('ring-g', G, 5.1, 'M966.6 533.4L997.84 502.16L960 464.32L922.16 502.16L953.4 533.4'),
+    travel('ring-b', B, 10.25, 'M966.6 533.4L997.84 502.16L1035.68 540L997.84 577.84L966.6 546.6'),
+    travel('ring-k', K, 26.1, 'M953.4 546.6L922.16 577.84L960 615.68L997.84 577.84L966.6 546.6'),
+    draw('x-r', R, 'M959.1 539.1L912 492', 9.5, 50.9, 8.5, SOFT),
+    draw('x-g', G, 'M960.9 539.1L1008 492', 8.6, 52, 7.5, SOFT),
+    draw('x-b', B, 'M960.9 540.9L1008 588', 9.2, 51.4, 8, SOFT),
+    draw('x-k', K, 'M959.1 540.9L912 588', 10.6, 50.5, 9, SOFT),
+    draw('p', K, 'M776.3 500.2H832.2A23 23.1 0 0 1 832.2 546.4H787.7V594', 9.6, 194.6, 18, SOFT),
+    draw('l', K, 'M1072.33 488.8V580.1H1153', 11.3, 150.5, 14, SOFT),
+  ];
+
+  // Guide lines [x1, y1, x2, y2]. Lengths vary on purpose, so they read as loose construction lines.
+  const lines = [
+    // horizontal
+    [730.9, 495.2, 1196.5, 495.2],
+    [690.9, 527.6, 1216.5, 527.6],
+    [750.9, 540, 1176.5, 540],
+    [710.9, 552.4, 1236.5, 552.4],
+    [730.9, 584.8, 1216.5, 584.8],
+    [1055.1, 572.7, 1196.5, 572.7],
+    // vertical
+    [781.3, 466.5, 781.3, 613.5],
+    [794.1, 426.5, 794.1, 633.5],
+    [865, 466.5, 865, 653.5],
+    [915.3, 406.5, 915.3, 633.5],
+    [960, 466.5, 960, 613.5],
+    [1004.8, 446.5, 1004.8, 673.5],
+    [1055.1, 466.5, 1055.1, 613.5],
+    [1066, 466.5, 1066, 633.5],
+    [1078.7, 446.5, 1078.7, 613.5],
+    [1140.2, 466.5, 1140.2, 613.5],
+    // diagonal
+    [1024.7, 613.5, 877.7, 466.5],
+    [1042.3, 613.5, 895.3, 466.5],
+    [895.4, 613.5, 1042.3, 466.5],
+    [877.7, 613.5, 1024.7, 466.5],
+  ];
+
+  // ---------- Easing ----------
+  const bezier = ([a, b, c, d], x) => {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    let lo = 0, hi = 1, t = .5;
+    for (let i = 0; i < 24; i++) {
+      t = (lo + hi) / 2;
+      if (3 * a * t * (1 - t) ** 2 + 3 * c * t * t * (1 - t) + t ** 3 < x) lo = t; else hi = t;
+    }
+    return 3 * b * t * (1 - t) ** 2 + 3 * d * t * t * (1 - t) + t ** 3;
+  };
+
+  // ---------- Build the SVG ----------
+  const svg = document.getElementById('pxl');
+  const add = (parent, attrs) => {
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    for (const k in attrs) p.setAttribute(k, attrs[k]);
+    parent.append(p);
+    return p;
+  };
+  const ink = svg.querySelector('.ink'), guideLayer = svg.querySelector('.guides');
+  for (const s of strokes) {
+    s.el = add(ink, { d: s.d, stroke: s.color, 'clip-path': `url(#c-${s.id})` });
+    s.len = s.el.getTotalLength();
+  }
+  const guides = lines.map((l, i) => {
+    const flip = i % 2, [a, b, c, d] = flip ? [l[2], l[3], l[0], l[1]] : l;
+    const reach = Math.hypot((a + c) / 2 - 960, (b + d) / 2 - 540) / 235;   // 0 at the center, 1 at the edge
+    return { el: add(guideLayer, { d: `M${a} ${b}L${c} ${d}`, pathLength: 1 }), reach };
+  });
+
+  // Show the part of a path between two distances
+  const trim = (el, a, b, gap) => {
+    const on = b > a;
+    el.style.visibility = on ? 'visible' : 'hidden';
+    if (!on) return;
+    el.setAttribute('stroke-dasharray', `${(b - a).toFixed(4)} ${gap}`);
+    el.setAttribute('stroke-dashoffset', (-a).toFixed(4));
+  };
+
+  // ---------- Draw one moment (t in seconds) ----------
+  const lead = () => opts.guides ? opts.leadIn : 0;
+  const duration = () => lead() + (END + (opts.guides ? 10 : 0)) / FPS;
+  function drawStroke(s, f) {               // f: frames since the first color appears
+    const settle = bezier([.4, 0, .4, 1], (f - SETTLE) / (END - SETTLE));
+    const at = start => {
+      const e = bezier(s.ease, (f - start) / s.dur);
+      return s.from + (s.to - s.from) * e + (s.fill || 0) * settle;
+    };
+    if (f <= s.at) return trim(s.el, 0, 0, 999);
+    const gone = s.tail && f >= s.at + s.tail + s.dur - .5;
+    const tail = s.tail && f > s.at + s.tail ? at(s.at + s.tail) + 1.6 : 0;
+    trim(s.el, tail, gone ? 0 : Math.min(at(s.at), s.len), 999);
+  }
+  function seek(t) {
+    const f = (t - lead()) * FPS;
+    for (const s of strokes) drawStroke(s, f);
+    for (const g of guides) {
+      if (!opts.guides) { trim(g.el, 0, 0, 2); continue; }
+      const head = bezier([.5, 0, .1, 1], (t - g.reach * .45) / .9);
+      const tail = bezier([.6, 0, .2, 1], (f - LETTERS - 4 - (1 - g.reach) * 8) / 22);
+      trim(g.el, tail, head, 2);
+    }
+  }
+
+  // ---------- Hover: replays the whole logo without the guide lines, which only appear in the intro ----------
+  const hoverLength = () => (PULL + END) / FPS;
+  function seekHover(t) {
+    const f = t * FPS;
+    for (const s of strokes) {
+      if (f >= PULL) drawStroke(s, f - PULL);
+      else if (!s.tail) trim(s.el, 0, s.len * (1 - bezier([.5, 0, .5, 1], f / PULL)), 999);   // letters draw back in
+    }
+  }
+
+  // ---------- Playback: runs once, then holds on the logo ----------
+  let raf = 0, busy = false;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  function run(draw, length) {
+    cancelAnimationFrame(raf);
+    busy = true;
+    let time = 0, last = performance.now();
+    const tick = now => {
+      time += Math.max(0, now - last) / 1000 * opts.speed; last = now;
+      draw(Math.min(time, length));
+      if (time < length) raf = requestAnimationFrame(tick); else busy = false;
+    };
+    draw(0);
+    raf = requestAnimationFrame(tick);
+  }
+  const play = () => run(seek, duration());
+  function stop(t) { cancelAnimationFrame(raf); busy = false; seek(t); }
+
+  // Waits for the intro, and never restarts halfway through a replay
+  svg.querySelector('.hit').addEventListener('pointerenter', () => {
+    if (opts.hover && !busy && !still.matches) run(seekHover, hoverLength());
+  });
+
+  if (still.matches) seek(duration()); else play();
+  return { opts, play, stop, seek, duration, seekHover, hoverLength };
+})();
+</script>
+</body>
+</html>
