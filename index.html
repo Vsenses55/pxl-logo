@@ -13,7 +13,7 @@ html,body{height:100%;margin:0;background:#faf5eb}
 body{display:grid;place-items:center;overflow:hidden}
 /* 1920x1080 stage: scales to fit the window, always centered, never distorted */
 #pxl{display:block;width:min(100vw,calc(100vh*16/9));width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9}
-#pxl .guides path{fill:none;stroke:#515050;stroke-width:1;vector-effect:non-scaling-stroke;opacity:.16}
+#pxl .guides path{fill:none;stroke:#515050;opacity:.16}
 #pxl .ink path{fill:none;stroke-width:16.4;stroke-linecap:round;stroke-linejoin:round}
 #pxl .hit{fill:none;pointer-events:all}
 </style>
@@ -76,30 +76,27 @@ const PXL = (() => {
   ];
 
   // Guide lines [x1, y1, x2, y2]. Lengths vary on purpose, so they read as loose construction lines.
+  // A fifth value makes a line dashed: 0 starts on a full dash, 3 starts on a half dash.
+  const DASH = 6;                           // length of each dash and each gap
   const lines = [
     // horizontal
-    [730.9, 495.2, 1196.5, 495.2],
-    [690.9, 527.6, 1216.5, 527.6],
-    [750.9, 540, 1176.5, 540],
-    [710.9, 552.4, 1236.5, 552.4],
-    [730.9, 584.8, 1216.5, 584.8],
-    [1055.1, 572.7, 1196.5, 572.7],
+    [730.9, 495.2, 1201.8, 495.2],
+    [690.5, 527.6, 1217, 527.6],
+    [749.9, 540, 1181.9, 540, 3],
+    [714.6, 552.4, 864.6, 552.4, 0],
+    [730.9, 584.8, 1217, 584.8],
     // vertical
-    [781.3, 466.5, 781.3, 613.5],
-    [794.1, 426.5, 794.1, 633.5],
-    [865, 466.5, 865, 653.5],
-    [915.3, 406.5, 915.3, 633.5],
+    [781.3, 466.5, 781.3, 613.5, 0],
+    [794.1, 426.3, 794.1, 633.5, 0],
     [960, 466.5, 960, 613.5],
-    [1004.8, 446.5, 1004.8, 673.5],
-    [1055.1, 466.5, 1055.1, 613.5],
-    [1066, 466.5, 1066, 633.5],
-    [1078.7, 446.5, 1078.7, 613.5],
-    [1140.2, 466.5, 1140.2, 613.5],
+    [1066, 466.5, 1066, 628.5, 0],
+    [1078.7, 446.5, 1078.7, 608.5, 0],
+    [1145.4, 466.5, 1145.4, 613.5],
     // diagonal
-    [1024.7, 613.5, 877.7, 466.5],
-    [1042.3, 613.5, 895.3, 466.5],
-    [895.4, 613.5, 1042.3, 466.5],
-    [877.7, 613.5, 1024.7, 466.5],
+    [856, 444.9, 1024.6, 613.5],
+    [895.3, 466.5, 1053, 624.2],
+    [1052, 439.3, 877.7, 613.6],
+    [1042.3, 466.5, 879, 629.8],
   ];
 
   // ---------- Easing ----------
@@ -127,11 +124,26 @@ const PXL = (() => {
     s.el = add(ink, { d: s.d, stroke: s.color, 'clip-path': `url(#c-${s.id})` });
     s.len = s.el.getTotalLength();
   }
-  const guides = lines.map((l, i) => {
-    const flip = i % 2, [a, b, c, d] = flip ? [l[2], l[3], l[0], l[1]] : l;
-    const reach = Math.hypot((a + c) / 2 - 960, (b + d) / 2 - 540) / 235;   // 0 at the center, 1 at the edge
-    return { el: add(guideLayer, { d: `M${a} ${b}L${c} ${d}`, pathLength: 1 }), reach };
+  const guides = lines.map(([x1, y1, x2, y2, phase], i) => {
+    const dashed = phase !== undefined;
+    const el = add(guideLayer, dashed ? { 'stroke-dasharray': DASH } : {});
+    const reach = Math.hypot((x1 + x2) / 2 - 960, (y1 + y2) / 2 - 540) / 235;   // 0 at the center, 1 at the edge
+    return { el, x1, y1, x2, y2, phase, dashed, flip: i % 2, len: Math.hypot(x2 - x1, y2 - y1), reach };
   });
+  // Show a guide between two fractions of its length. The dashes stay in place while the line grows.
+  const showGuide = (g, tail, head) => {
+    const on = head > tail;
+    g.el.style.visibility = on ? 'visible' : 'hidden';
+    if (!on) return;
+    const [a, b] = g.flip ? [1 - head, 1 - tail] : [tail, head];
+    const at = k => `${(g.x1 + (g.x2 - g.x1) * k).toFixed(2)} ${(g.y1 + (g.y2 - g.y1) * k).toFixed(2)}`;
+    g.el.setAttribute('d', `M${at(a)}L${at(b)}`);
+    if (g.dashed) g.el.setAttribute('stroke-dashoffset', (g.phase + a * g.len).toFixed(2));
+  };
+  // Keep the guides one screen pixel thick, and finer on small screens
+  const thin = () => guideLayer.setAttribute('stroke-width', Math.min(2.5, 1920 / (svg.clientWidth || 1920)));
+  new ResizeObserver(thin).observe(svg);
+  thin();
 
   // Show the part of a path between two distances
   const trim = (el, a, b, gap) => {
@@ -160,10 +172,10 @@ const PXL = (() => {
     const f = (t - lead()) * FPS;
     for (const s of strokes) drawStroke(s, f);
     for (const g of guides) {
-      if (!opts.guides) { trim(g.el, 0, 0, 2); continue; }
+      if (!opts.guides) { showGuide(g, 0, 0); continue; }
       const head = bezier([.5, 0, .1, 1], (t - g.reach * .45) / .9);
       const tail = bezier([.6, 0, .2, 1], (f - LETTERS - 4 - (1 - g.reach) * 8) / 22);
-      trim(g.el, tail, head, 2);
+      showGuide(g, tail, head);
     }
   }
 
