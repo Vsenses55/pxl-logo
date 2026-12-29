@@ -2,26 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>PXL</title>
-<meta name="description" content="PXL animated logo">
+<title>PXL brand guidelines</title>
+<meta name="claude:search" content="Web version of the PXL brand guidelines: twenty pages on brand values, the brand mark, colors and typography. It opens with the animated PXL logo, then a red cover. On a computer it moves sideways like a presentation deck with arrow keys or scroll; on a phone it scrolls down. Also called a brand book or style guide.">
+<meta name="description" content="PXL brand guidelines">
+<!-- Keeps the page out of search results while it is being tested. Remove this line at launch. -->
+<meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#faf5eb">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<style>
-:root{color-scheme:light}
-html,body{height:100%;margin:0;background:#faf5eb}
-body{display:grid;place-items:center;overflow:hidden}
-/* 1920x1080 stage: scales to fit the window, always centered, never distorted */
-#pxl{display:block;width:min(100vw,calc(100vh*16/9));width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9}
-#pxl .guides path{fill:none;stroke:#515050;opacity:.16}
-#pxl .ink path{fill:none;stroke-width:16.4;stroke-linecap:round;stroke-linejoin:round}
-#pxl .hit{fill:none;pointer-events:all}
-</style>
+<link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="colors.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<svg id="pxl" viewBox="0 0 1920 1080" role="img" aria-label="PXL">
+
+<!-- Logo shapes, from PXL_Animation_Claude.ai -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <!-- Shapes from PXL_Animation_Claude.ai: MOTION PATHS and LOGO layers -->
     <clipPath id="c-x-k"><path d="M915.17 579.71L920.3 584.85C921.34 585.88 923.01 585.88 924.04 584.85L958.14 550.75C959.18 549.71 959.18 548.04 958.14 547.01L953.01 541.88C951.98 540.84 950.3 540.84 949.27 541.88L915.17 575.98C914.14 577.01 914.14 578.68 915.17 579.71"/></clipPath>
     <clipPath id="c-x-g"><path d="M961.88 533L967.02 538.14C968.05 539.17 969.73 539.17 970.76 538.14L1004.86 504.03C1005.89 503 1005.89 501.33 1004.86 500.3L999.72 495.16C998.69 494.12 997.02 494.12 995.98 495.16L961.88 529.26C960.85 530.29 960.85 531.96 961.88 533"/></clipPath>
     <clipPath id="c-x-r"><path d="M920.3 495.16L915.17 500.3C914.13 501.33 914.13 503 915.17 504.03L949.27 538.14C950.3 539.17 951.98 539.17 953.01 538.14L958.14 533C959.18 531.97 959.18 530.29 958.14 529.26L924.04 495.16C923.01 494.12 921.34 494.12 920.3 495.16"/></clipPath>
@@ -32,189 +28,450 @@ body{display:grid;place-items:center;overflow:hidden}
     <clipPath id="c-ring-r"><path d="M877.33 541.87L884.33 548.88L920.3 584.85C921.34 585.88 923.01 585.88 924.04 584.85L958.14 550.74C959.18 549.71 959.18 548.04 958.14 547.01L953.01 541.87C951.98 540.84 950.3 540.84 949.27 541.87L924.04 567.1C923.01 568.13 921.34 568.13 920.3 567.1L895.08 541.87C894.04 540.84 894.04 539.16 895.08 538.13L920.3 512.9C921.34 511.87 923.01 511.87 924.04 512.9L949.27 538.13C950.3 539.16 951.98 539.16 953.01 538.13L958.14 532.99C959.18 531.96 959.18 530.29 958.14 529.25L924.04 495.15C923.01 494.12 921.34 494.12 920.3 495.15L877.33 538.13C876.29 539.16 876.29 540.84 877.33 541.87"/></clipPath>
     <clipPath id="c-ring-b"><path d="M1042.7 538.14L1006.67 502.11L999.72 495.16C998.69 494.13 997.02 494.13 995.98 495.16L961.88 529.27C960.85 530.3 960.85 531.97 961.88 533L967.02 538.14C968.05 539.17 969.73 539.17 970.76 538.14L995.98 512.91C997.02 511.88 998.69 511.88 999.72 512.91L1024.95 538.14C1025.98 539.17 1025.98 540.84 1024.95 541.88L999.72 567.11C998.69 568.14 997.02 568.14 995.98 567.11L970.76 541.88C969.73 540.84 968.05 540.84 967.02 541.88L961.88 547.02C960.85 548.05 960.85 549.72 961.88 550.75L995.98 584.86C997.02 585.89 998.69 585.89 999.72 584.86L1006.73 577.85L1042.7 541.88C1043.73 540.84 1043.73 539.17 1042.7 538.14"/></clipPath>
     <clipPath id="c-ring-g"><path d="M958.14 457.32L951.14 464.32L922.17 493.29L922.11 493.35L915.17 500.3C914.14 501.33 914.14 503 915.17 504.03L949.27 538.14C950.3 539.17 951.98 539.17 953.01 538.14L958.14 533C959.18 531.96 959.18 530.29 958.14 529.26L932.92 504.03C931.89 503 931.89 501.33 932.92 500.3L958.14 475.07C959.18 474.04 960.85 474.04 961.88 475.07L987.11 500.3C988.14 501.33 988.14 503 987.11 504.03L961.88 529.26C960.85 530.29 960.85 531.96 961.88 533L967.02 538.14C968.05 539.17 969.73 539.17 970.76 538.14L1004.86 504.03C1005.89 503 1005.89 501.33 1004.86 500.3L961.88 457.32C960.85 456.29 959.18 456.29 958.14 457.32"/></clipPath>
+    <g id="mark-x"><path d="M920.3 495.16L915.17 500.3C914.13 501.33 914.13 503 915.17 504.03L949.27 538.14C950.3 539.17 951.98 539.17 953.01 538.14L958.14 533C959.18 531.97 959.18 530.29 958.14 529.26L924.04 495.16C923.01 494.12 921.34 494.12 920.3 495.16"/><path d="M961.88 533L967.02 538.14C968.05 539.17 969.73 539.17 970.76 538.14L1004.86 504.03C1005.89 503 1005.89 501.33 1004.86 500.3L999.72 495.16C998.69 494.12 997.02 494.12 995.98 495.16L961.88 529.26C960.85 530.29 960.85 531.96 961.88 533"/><path d="M967.02 541.88L961.88 547.01C960.85 548.04 960.85 549.71 961.88 550.75L995.99 584.85C997.02 585.88 998.69 585.88 999.72 584.85L1004.86 579.71C1005.89 578.68 1005.89 577.01 1004.86 575.98L970.76 541.88C969.73 540.84 968.05 540.84 967.02 541.88"/><path d="M915.17 579.71L920.3 584.85C921.34 585.88 923.01 585.88 924.04 584.85L958.14 550.75C959.18 549.71 959.18 548.04 958.14 547.01L953.01 541.88C951.98 540.84 950.3 540.84 949.27 541.88L915.17 575.98C914.14 577.01 914.14 578.68 915.17 579.71"/></g>
+    <g id="mark"><path d="M853.2 501.84C847.86 496.66 840.41 493.8 832.21 493.8L783.95 493.8C782.48 493.8 781.3 494.98 781.3 496.43L781.3 503.96C781.3 505.42 782.48 506.61 783.95 506.61L793.82 506.61L793.82 506.59L832.21 506.59C836.59 506.59 840.68 508.25 843.75 511.25C846.82 514.27 848.52 518.32 848.52 522.68C848.64 527.3 846.84 531.86 843.59 535.2C840.56 538.3 836.62 540 832.47 540L793.82 540L793.82 540L783.95 540C782.48 540 781.3 541.18 781.3 542.64L781.3 583.57C781.3 585.02 782.48 586.21 783.95 586.21L791.45 586.21C792.9 586.21 794.09 585.02 794.09 583.56L794.09 552.8L831.14 552.8C839.34 552.8 847.04 549.59 852.82 543.77C858.52 538.02 861.63 530.43 861.57 522.39C861.52 514.34 858.54 507.04 853.2 501.84"/><path d="M920.3 495.16L915.17 500.3C914.13 501.33 914.13 503 915.17 504.03L949.27 538.14C950.3 539.17 951.98 539.17 953.01 538.14L958.14 533C959.18 531.97 959.18 530.29 958.14 529.26L924.04 495.16C923.01 494.12 921.34 494.12 920.3 495.16"/><path d="M961.88 533L967.02 538.14C968.05 539.17 969.73 539.17 970.76 538.14L1004.86 504.03C1005.89 503 1005.89 501.33 1004.86 500.3L999.72 495.16C998.69 494.12 997.02 494.12 995.98 495.16L961.88 529.26C960.85 530.29 960.85 531.96 961.88 533"/><path d="M967.02 541.88L961.88 547.01C960.85 548.04 960.85 549.71 961.88 550.75L995.99 584.85C997.02 585.88 998.69 585.88 999.72 584.85L1004.86 579.71C1005.89 578.68 1005.89 577.01 1004.86 575.98L970.76 541.88C969.73 540.84 968.05 540.84 967.02 541.88"/><path d="M915.17 579.71L920.3 584.85C921.34 585.88 923.01 585.88 924.04 584.85L958.14 550.75C959.18 549.71 959.18 548.04 958.14 547.01L953.01 541.88C951.98 540.84 950.3 540.84 949.27 541.88L915.17 575.98C914.14 577.01 914.14 578.68 915.17 579.71"/><path d="M1067.7 586.19C1066.79 586.19 1066.05 585.45 1066.05 584.54L1066.05 495.48C1066.05 494.57 1066.79 493.83 1067.7 493.83L1076.95 493.83C1077.86 493.83 1078.61 494.57 1078.61 495.48L1078.61 573.98L1143.73 573.98C1144.64 573.98 1145.38 574.72 1145.38 575.63L1145.38 584.54C1145.38 585.45 1144.64 586.19 1143.73 586.19Z"/></g>
+    <!-- The mark in color. Each part follows colors.css -->
+    <g id="logo-pl"><path style="fill:var(--pl,var(--black));stroke:var(--pl-line,none)" d="M853.2 501.84C847.86 496.66 840.41 493.8 832.21 493.8L783.95 493.8C782.48 493.8 781.3 494.98 781.3 496.43L781.3 503.96C781.3 505.42 782.48 506.61 783.95 506.61L793.82 506.61L793.82 506.59L832.21 506.59C836.59 506.59 840.68 508.25 843.75 511.25C846.82 514.27 848.52 518.32 848.52 522.68C848.64 527.3 846.84 531.86 843.59 535.2C840.56 538.3 836.62 540 832.47 540L793.82 540L793.82 540L783.95 540C782.48 540 781.3 541.18 781.3 542.64L781.3 583.57C781.3 585.02 782.48 586.21 783.95 586.21L791.45 586.21C792.9 586.21 794.09 585.02 794.09 583.56L794.09 552.8L831.14 552.8C839.34 552.8 847.04 549.59 852.82 543.77C858.52 538.02 861.63 530.43 861.57 522.39C861.52 514.34 858.54 507.04 853.2 501.84"/><path style="fill:var(--pl,var(--black));stroke:var(--pl-line,none)" d="M1067.7 586.19C1066.79 586.19 1066.05 585.45 1066.05 584.54L1066.05 495.48C1066.05 494.57 1066.79 493.83 1067.7 493.83L1076.95 493.83C1077.86 493.83 1078.61 494.57 1078.61 495.48L1078.61 573.98L1143.73 573.98C1144.64 573.98 1145.38 574.72 1145.38 575.63L1145.38 584.54C1145.38 585.45 1144.64 586.19 1143.73 586.19Z"/></g>
+    <g id="logo-x"><path style="fill:var(--xr,var(--red));stroke:var(--xr-line,none)" d="M920.3 495.16L915.17 500.3C914.13 501.33 914.13 503 915.17 504.03L949.27 538.14C950.3 539.17 951.98 539.17 953.01 538.14L958.14 533C959.18 531.97 959.18 530.29 958.14 529.26L924.04 495.16C923.01 494.12 921.34 494.12 920.3 495.16"/><path style="fill:var(--xg,var(--green));stroke:var(--xg-line,none)" d="M961.88 533L967.02 538.14C968.05 539.17 969.73 539.17 970.76 538.14L1004.86 504.03C1005.89 503 1005.89 501.33 1004.86 500.3L999.72 495.16C998.69 494.12 997.02 494.12 995.98 495.16L961.88 529.26C960.85 530.29 960.85 531.96 961.88 533"/><path style="fill:var(--xb,var(--blue));stroke:var(--xb-line,none)" d="M967.02 541.88L961.88 547.01C960.85 548.04 960.85 549.71 961.88 550.75L995.99 584.85C997.02 585.88 998.69 585.88 999.72 584.85L1004.86 579.71C1005.89 578.68 1005.89 577.01 1004.86 575.98L970.76 541.88C969.73 540.84 968.05 540.84 967.02 541.88"/><path style="fill:var(--xk,var(--black));stroke:var(--xk-line,none)" d="M915.17 579.71L920.3 584.85C921.34 585.88 923.01 585.88 924.04 584.85L958.14 550.75C959.18 549.71 959.18 548.04 958.14 547.01L953.01 541.88C951.98 540.84 950.3 540.84 949.27 541.88L915.17 575.98C914.14 577.01 914.14 578.68 915.17 579.71"/></g>
+    <g id="logo"><use href="#logo-pl"/><use href="#logo-x"/></g>
+    <path id="wave" d="M-4 7.6 1 8.0 6 7.5 11 6.1 16 4.0 21 1.4 26 -1.4 31 -4.0 36 -6.1 41 -7.5 46 -8.0 51 -7.6 56 -6.3 61 -4.2 66 -1.6 71 1.1 76 3.7 81 5.9 86 7.4 91 8.0 96 7.7 101 6.4 106 4.4 111 1.9 116 -0.8 121 -3.5 126 -5.7 131 -7.3 136 -8.0 141 -7.7 146 -6.6 151 -4.7 156 -2.2 161 0.6 166 3.2 171 5.5 176 7.1 181 7.9 186 7.8 191 6.7 196 4.9 201 2.4 206 -0.3 211 -3.0 216 -5.3 221 -7.0 226 -7.9 231 -7.9 236 -6.9 241 -5.1 246 -2.7 251 -0.0 256 2.7 261 5.1 266 6.9 271 7.9 276 7.9 281 7.0"/>
   </defs>
-  <g class="guides"></g>
-  <g class="ink"></g>
-  <!-- Hover area: the logo plus a small margin -->
-  <rect class="hit" x="761" y="474" width="404" height="132"/>
 </svg>
-<script>
-const PXL = (() => {
-  // ---------- Settings ----------
-  const opts = {
-    guides: true,      // draw the Illustrator LINES layer as a lead-in; false = same as the mp4
-    leadIn: 1.0,       // seconds of guide drawing before the first color appears
-    hover: true,       // hovering or tapping the logo replays the letters
-    speed: 1,
-  };
-  const FPS = 30000 / 1001;                 // the reference video's frame rate
-  const K = '#222222', R = '#ec4137', G = '#34a855', B = '#4388f0';
 
-  // ---------- Timing, in frames of the reference video ----------
-  const TRAVEL = 11.8, TAIL = 5.1;             // a stroke's travel time; how far its tail trails its head
-  const LETTERS = 43.3, DRAW = 20.9;        // when P, X and L start drawing, and for how long
-  const SETTLE = 60, END = 69;              // the last few pixels ease the round tips into square ends
+<main id="deck">
 
-  const PULL = 11;                          // on hover: how long the letters take to clear before they replay
+  <section class="page" id="cover" data-n="1" data-label="Brand guide" data-light aria-label="Cover">
+    <div class="stage">
+      <svg id="cover-logo" viewBox="761 420 404 240" role="img" aria-label="PXL"><g class="guides"></g><g class="ink white"></g><rect class="hit" x="761" y="474" width="404" height="132"/></svg>
+      <h1><span><b>Brand</b></span> <span><b>Guidelines</b></span></h1>
+    </div>
+  </section>
 
-  // Every stroke follows a centerline and is clipped to its Illustrator shape.
-  // from/to: distance along the centerline at the start and end of the move.
-  const travel = (id, color, at, d) => ({ id, color, at, d, dur: TRAVEL, tail: TAIL, from: 3.2, to: 192, ease: [.33, 0, .67, 1] });
-  const draw = (id, color, d, from, to, fill, ease) => ({ id, color, at: LETTERS, d, dur: DRAW, from, to, fill, ease });
-  const SOFT = [.35, 0, .07, 1];
-  const strokes = [
-    travel('ring-r', R, .2,  'M953.4 533.4L922.16 502.16L884.32 540L922.16 577.84L953.4 546.6'),
-    travel('ring-g', G, 5.1, 'M966.6 533.4L997.84 502.16L960 464.32L922.16 502.16L953.4 533.4'),
-    travel('ring-b', B, 10.25, 'M966.6 533.4L997.84 502.16L1035.68 540L997.84 577.84L966.6 546.6'),
-    travel('ring-k', K, 26.1, 'M953.4 546.6L922.16 577.84L960 615.68L997.84 577.84L966.6 546.6'),
-    draw('x-r', R, 'M959.1 539.1L912 492', 9.5, 50.9, 8.5, SOFT),
-    draw('x-g', G, 'M960.9 539.1L1008 492', 8.6, 52, 7.5, SOFT),
-    draw('x-b', B, 'M960.9 540.9L1008 588', 9.2, 51.4, 8, SOFT),
-    draw('x-k', K, 'M959.1 540.9L912 588', 10.6, 50.5, 9, SOFT),
-    draw('p', K, 'M776.3 500.2H832.2A23 23.1 0 0 1 832.2 546.4H787.7V594', 9.6, 194.6, 18, SOFT),
-    draw('l', K, 'M1072.33 488.8V580.1H1153', 11.3, 150.5, 14, SOFT),
-  ];
+  <section class="page index" id="contents-page" data-n="2" data-label="Brand guide" aria-labelledby="t2">
+    <div class="stage">
+      <h2 id="t2">Brand<br>guidelines</h2>
+      <p class="sub">Contents</p>
+      <nav class="toc" id="book-toc" aria-label="Contents">
+        <section>
+          <h3><a href="#values">Brand values</a></h3>
+          <ol>
+            <li><a href="#our-approach">Our approach<span>04</span></a></li>
+            <li><a href="#lets-make-it-happen">Let’s make it happen<span>05</span></a></li>
+            <li><a href="#brand-inspiration">Brand inspiration<span>06</span></a></li>
+          </ol>
+        </section>
+        <section>
+          <h3><a href="#brand-mark">Brand mark</a></h3>
+          <ol>
+            <li><a href="#behind-the-mark">Behind the mark<span>08</span></a></li>
+            <li><a href="#scalability">Scalability<span>09</span></a></li>
+            <li><a href="#clear-space">Clear space<span>10</span></a></li>
+            <li><a href="#symbol">Symbol<span>11</span></a></li>
+            <li><a href="#practices-to-avoid">Practices to avoid<span>12</span></a></li>
+          </ol>
+        </section>
+        <section>
+          <h3><a href="#colors">Colors</a></h3>
+          <ol>
+            <li><a href="#use-of-color">Use of color<span>14</span></a></li>
+            <li><a href="#proportions">Proportions<span>15</span></a></li>
+            <li><a href="#contrast-with-headers">Contrast with headers<span>16</span></a></li>
+            <li><a href="#contrast-with-copy">Contrast with copy<span>17</span></a></li>
+          </ol>
+        </section>
+        <section>
+          <h3><a href="#typography">Typography</a></h3>
+          <ol>
+            <li><a href="#font-family">Font family<span>19</span></a></li>
+            <li><a href="#type-setting">Type setting<span>20</span></a></li>
+          </ol>
+        </section>
+      </nav>
+    </div>
+  </section>
 
-  // Guide lines [x1, y1, x2, y2]. Lengths vary on purpose, so they read as loose construction lines.
-  // A fifth value makes a line dashed: 0 starts on a full dash, 3 starts on a half dash.
-  const DASH = 6;                           // length of each dash and each gap
-  const lines = [
-    // horizontal
-    [730.9, 495.2, 1201.8, 495.2],
-    [690.5, 527.6, 1217, 527.6],
-    [749.9, 540, 1181.9, 540, 3],
-    [714.6, 552.4, 864.6, 552.4, 0],
-    [730.9, 584.8, 1217, 584.8],
-    // vertical
-    [781.3, 466.5, 781.3, 613.5, 0],
-    [794.1, 426.3, 794.1, 633.5, 0],
-    [960, 466.5, 960, 613.5],
-    [1066, 466.5, 1066, 628.5, 0],
-    [1078.7, 446.5, 1078.7, 608.5, 0],
-    [1145.4, 466.5, 1145.4, 613.5],
-    // diagonal
-    [856, 444.9, 1024.6, 613.5],
-    [895.3, 466.5, 1053, 624.2],
-    [1052, 439.3, 877.7, 613.6],
-    [1042.3, 466.5, 879, 629.8],
-  ];
+  <section class="page divider" id="values" data-n="3" data-label="Brand guide" data-light aria-labelledby="t3">
+    <div class="stage">
+      <h2 id="t3" style="--size:120">Values</h2>
+    </div>
+  </section>
 
-  // ---------- Easing ----------
-  const bezier = ([a, b, c, d], x) => {
-    if (x <= 0) return 0;
-    if (x >= 1) return 1;
-    let lo = 0, hi = 1, t = .5;
-    for (let i = 0; i < 24; i++) {
-      t = (lo + hi) / 2;
-      if (3 * a * t * (1 - t) ** 2 + 3 * c * t * t * (1 - t) + t ** 3 < x) lo = t; else hi = t;
-    }
-    return 3 * b * t * (1 - t) ** 2 + 3 * d * t * t * (1 - t) + t ** 3;
-  };
+  <section class="page " id="our-approach" data-n="4" data-label="Brand guide" aria-labelledby="t4">
+    <div class="stage">
+      <p class="words">Research<br>Strategy<br>Creative<br>Tech<br><span>Story</span></p>
+      <div class="copy" style="--w:432">
+        <h2 id="t4">Our<br>approach</h2>
+        <p>We are storytellers. If you want to make a splash in today’s mile-a-minute world, you have to do it where people are, and you have to tell them a story that makes them care. Our multidisciplinary approach blends proven strategic insights, cutting-edge creative and emerging technologies. We give brands a compelling voice and we give consumers more of what they’re looking for.</p>
+      </div>
+    </div>
+  </section>
 
-  // ---------- Build the SVG ----------
-  const svg = document.getElementById('pxl');
-  const add = (parent, attrs) => {
-    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    for (const k in attrs) p.setAttribute(k, attrs[k]);
-    parent.append(p);
-    return p;
-  };
-  const ink = svg.querySelector('.ink'), guideLayer = svg.querySelector('.guides');
-  for (const s of strokes) {
-    s.el = add(ink, { d: s.d, stroke: s.color, 'clip-path': `url(#c-${s.id})` });
-    s.len = s.el.getTotalLength();
-  }
-  const guides = lines.map(([x1, y1, x2, y2, phase], i) => {
-    const dashed = phase !== undefined;
-    const el = add(guideLayer, dashed ? { 'stroke-dasharray': DASH } : {});
-    const reach = Math.hypot((x1 + x2) / 2 - 960, (y1 + y2) / 2 - 540) / 235;   // 0 at the center, 1 at the edge
-    return { el, x1, y1, x2, y2, phase, dashed, flip: i % 2, len: Math.hypot(x2 - x1, y2 - y1), reach };
-  });
-  // Show a guide between two fractions of its length. The dashes stay in place while the line grows.
-  const showGuide = (g, tail, head) => {
-    const on = head > tail;
-    g.el.style.visibility = on ? 'visible' : 'hidden';
-    if (!on) return;
-    const [a, b] = g.flip ? [1 - head, 1 - tail] : [tail, head];
-    const at = k => `${(g.x1 + (g.x2 - g.x1) * k).toFixed(2)} ${(g.y1 + (g.y2 - g.y1) * k).toFixed(2)}`;
-    g.el.setAttribute('d', `M${at(a)}L${at(b)}`);
-    if (g.dashed) g.el.setAttribute('stroke-dashoffset', (g.phase + a * g.len).toFixed(2));
-  };
-  // Keep the guides one screen pixel thick, and finer on small screens
-  const thin = () => guideLayer.setAttribute('stroke-width', Math.min(2.5, 1920 / (svg.clientWidth || 1920)));
-  new ResizeObserver(thin).observe(svg);
-  thin();
+  <section class="page" id="lets-make-it-happen" data-n="5" data-label="Brand guide" aria-labelledby="t5">
+    <div class="stage">
+      <figure class="collage">
+        <svg viewBox="0 0 730 760" role="img" aria-label="Collage of a roaring dinosaur and a hockey player, with brand shapes around them">
+          <image href="img/lets-make-it-happen.jpg" width="730" height="760"/>
+          <path class="accent" style="--i:0;--from:rotate(-90deg) scale(.3);fill:var(--happen-arc)" d="M323.4 103A19.8 19.8 0 0 0 363 103H351A7.8 7.8 0 0 1 335.4 103Z"/>
+          <path class="accent" style="--i:1;--from:translateX(60px);fill:none;stroke:var(--happen-arrow);stroke-width:1.2" d="M556.2 177L591.5 141.7L600 150.1L578.8 171H635.5V183H578.8L600 204.2L591.5 212.3Z"/>
+          <path class="accent" style="--i:2;--from:translateX(-24px);fill:none;stroke:var(--happen-zigzag);stroke-width:1.3" d="M300.5 504.5L309 497.8L318 504.5L327 497.8L336 504.5L344.5 497.8L353.5 504.5M300.5 509.5L309 502.8L318 509.5L327 502.8L336 509.5L344.5 502.8L353.5 509.5M300.5 514.5L309 507.8L318 514.5L327 507.8L336 514.5L344.5 507.8L353.5 514.5"/>
+          <path class="accent" style="--i:3;--from:rotate(-120deg) scale(.2);fill:var(--happen-square)" d="M48.6 375.2L62.6 380L58.3 393.7L44.2 389.2Z"/>
+          <path class="accent" style="--i:4;--from:translate(50px,60px);fill:var(--happen-cursor)" d="M655 520.8L682.7 542L673.2 545.4L678.8 557L674.8 559.7L669 548.3L660.2 555.4Z"/>
+        </svg>
+      </figure>
+      <div class="copy">
+        <h2 id="t5">Let’s make it<br>happen</h2>
+        <p>We’re a full-service, technology-driven agency, bringing experiences to life for the biggest brands in the world.</p>
+        <p>We’re storytellers, constantly crafting creative narratives that crack the clutter and move the needle. We’re technological innovators, pushing to the edges of what’s possible. . .and beyond. We’re planners and strategists, always looking for the one insight everyone else missed.</p>
+        <p>We’re artists, illustrators, animators, screenwriters, comedians, inventors.</p>
+      </div>
+    </div>
+  </section>
 
-  // Show the part of a path between two distances
-  const trim = (el, a, b, gap) => {
-    const on = b > a;
-    el.style.visibility = on ? 'visible' : 'hidden';
-    if (!on) return;
-    el.setAttribute('stroke-dasharray', `${(b - a).toFixed(4)} ${gap}`);
-    el.setAttribute('stroke-dashoffset', (-a).toFixed(4));
-  };
+  <section class="page " id="brand-inspiration" data-n="6" data-label="Brand guide" aria-labelledby="t6">
+    <div class="stage">
+      <figure class="collage">
+        <svg viewBox="0 0 730 760" role="img" aria-label="Collage of a running blue cartoon character and a woman drawing on a chalkboard, with brand shapes around them">
+          <image href="img/brand-inspiration.jpg" width="730" height="760"/>
+          <path class="accent" style="--i:0;--from:rotate(90deg) scale(.3);fill:var(--inspiration-arc)" d="M100 486A20 20 0 0 1 140 486H128A8 8 0 0 0 112 486Z"/>
+          <path class="accent" style="--i:1;--from:translateX(-40px);fill:var(--inspiration-triangles)" d="M371.5 274.2l9.5 5.3l-9.5 5.3ZM385.9 274.2l9.5 5.3l-9.5 5.3ZM400.3 274.2l9.5 5.3l-9.5 5.3ZM414.7 274.2l9.5 5.3l-9.5 5.3ZM429.1 274.2l9.5 5.3l-9.5 5.3Z"/>
+          <path class="accent" style="--i:2;--from:translateX(24px);fill:none;stroke:var(--inspiration-zigzag);stroke-width:1.3" d="M316.5 378.5L325 371.5L334 378.5L343 371.5L351.5 378.5L360.5 371.5L369 378.5M316.5 383.5L325 376.5L334 383.5L343 376.5L351.5 383.5L360.5 376.5L369 383.5M316.5 388.5L325 381.5L334 388.5L343 381.5L351.5 388.5L360.5 381.5L369 388.5"/>
+          <path class="accent" style="--i:3;--from:rotate(-90deg) scale(.4);fill:none;stroke:var(--inspiration-x);stroke-width:1.3" d="M371 636.5L389.5 654.5L407.5 636.5L416.5 646L398.5 664L416.5 682L407.5 691.5L389.5 673.5L371 691.5L361.5 682L380 664L361.5 646Z"/>
+          <path class="accent" style="--i:4;--from:rotate(-120deg) scale(.2);fill:var(--inspiration-square)" d="M610.5 218.8L624.4 222.6L620.4 236.2L606.4 232.2Z"/>
+          <path class="accent" style="--i:5;--from:translate(-50px,-60px);fill:var(--inspiration-cursor)" d="M29.4 201.3L57.1 222.5L47.6 225.9L53.2 237.5L49.2 240.2L43.4 228.8L34.6 235.9Z"/>
+        </svg>
+      </figure>
+      <div class="copy" style="--w:462">
+        <h2 id="t6">Brand<br>inspiration</h2>
+        <p>Our brand aesthetic is clean, classy and forward-thinking. Our inspiration comes from high-end technology brands, curated publications, modern art museums, streetwear, boutique hotels and bespoke beauty lines.</p>
+        <p>We keep it clean and simple, and let our work speak for itself.</p>
+      </div>
+    </div>
+  </section>
 
-  // ---------- Draw one moment (t in seconds) ----------
-  const lead = () => opts.guides ? opts.leadIn : 0;
-  const duration = () => lead() + (END + (opts.guides ? 10 : 0)) / FPS;
-  function drawStroke(s, f) {               // f: frames since the first color appears
-    const settle = bezier([.4, 0, .4, 1], (f - SETTLE) / (END - SETTLE));
-    const at = start => {
-      const e = bezier(s.ease, (f - start) / s.dur);
-      return s.from + (s.to - s.from) * e + (s.fill || 0) * settle;
-    };
-    if (f <= s.at) return trim(s.el, 0, 0, 999);
-    const gone = s.tail && f >= s.at + s.tail + s.dur - .5;
-    const tail = s.tail && f > s.at + s.tail ? at(s.at + s.tail) + 1.6 : 0;
-    trim(s.el, tail, gone ? 0 : Math.min(at(s.at), s.len), 999);
-  }
-  function seek(t) {
-    const f = (t - lead()) * FPS;
-    for (const s of strokes) drawStroke(s, f);
-    for (const g of guides) {
-      if (!opts.guides) { showGuide(g, 0, 0); continue; }
-      const head = bezier([.5, 0, .1, 1], (t - g.reach * .45) / .9);
-      const tail = bezier([.6, 0, .2, 1], (f - LETTERS - 4 - (1 - g.reach) * 8) / 22);
-      showGuide(g, tail, head);
-    }
-  }
+  <section class="page divider" id="brand-mark" data-n="7" data-label="Brand guide" data-light aria-labelledby="t7">
+    <div class="stage">
+      <h2 id="t7" style="--size:120">Brand mark</h2>
+    </div>
+  </section>
 
-  // ---------- Hover: replays the whole logo without the guide lines, which only appear in the intro ----------
-  const hoverLength = () => (PULL + END) / FPS;
-  function seekHover(t) {
-    const f = t * FPS;
-    for (const s of strokes) {
-      if (f >= PULL) drawStroke(s, f - PULL);
-      else if (!s.tail) trim(s.el, 0, s.len * (1 - bezier([.5, 0, .5, 1], f / PULL)), 999);   // letters draw back in
-    }
-  }
+  <section class="page mist" id="behind-the-mark" data-n="8" data-label="Brand mark" aria-labelledby="t8">
+    <div class="stage">
+      <svg class="art build" viewBox="109 79 1222 387" role="img" aria-label="The PXL brand mark on its construction lines">
+        <path class="rule" d="M110 79.5H1330M110 154.9H1330M110 240H1330M110 272.5H1330M110 305.1H1330M110 390.1H1330M110 465.5H1330M1013.8 359.0H1330M110 79.5V465.5M256.8 79.5V465.5M289.4 79.5V465.5M461.2 79.5V465.5M475.5 79.5V465.5M595.0 79.5V465.5M711.8 79.5V465.5M828.6 79.5V465.5M945.5 79.5V465.5M960 79.5V465.5M981.8 79.5V465.5M1013.8 79.5V465.5M1183.7 79.5V465.5M1330 79.5V465.5M496.2 79.5l386 386M882.2 79.5l-386 386M541.4 79.5l386 386M927.4 79.5l-386 386"/>
+        <use href="#logo" style="" transform="translate(720.3 272.5)  scale(2.5460) translate(-963.35 -540)"/>
+      </svg>
+      <div class="copy" style="--w:420">
+        <h2 id="t8">Behind the mark</h2>
+        <p>Our brand mark is a custom rendition of the most basic element in the digital realm. Simple geometric proportions are applied to ensure letterforms appear well-balanced.</p>
+      </div>
+    </div>
+  </section>
 
-  // ---------- Playback: runs once, then holds on the logo ----------
-  let raf = 0, busy = false;
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
-  function run(draw, length) {
-    cancelAnimationFrame(raf);
-    busy = true;
-    let time = 0, last = performance.now();
-    const tick = now => {
-      time += Math.max(0, now - last) / 1000 * opts.speed; last = now;
-      draw(Math.min(time, length));
-      if (time < length) raf = requestAnimationFrame(tick); else busy = false;
-    };
-    draw(0);
-    raf = requestAnimationFrame(tick);
-  }
-  const play = () => run(seek, duration());
-  function stop(t) { cancelAnimationFrame(raf); busy = false; seek(t); }
+  <section class="page mist" id="scalability" data-n="9" data-label="Brand mark" aria-labelledby="t9">
+    <div class="stage">
+      <div class="sizes">
+        <div>
+          <p><b>Extra Large</b>Height: 100px</p>
+          <svg viewBox="0 0 389 174" style="--bw:389" role="img" aria-label="PXL brand mark, extra large"><use href="#logo" style="" transform="translate(194.5 87.0)  scale(0.5795) translate(-963.35 -540)"/></svg>
+        </div>
+        <div>
+          <p><b>Large</b>Height: 60px</p>
+          <svg viewBox="0 0 292 131" style="--bw:292" role="img" aria-label="PXL brand mark, large"><use href="#logo" style="" transform="translate(146.0 65.5)  scale(0.4285) translate(-963.35 -540)"/></svg>
+        </div>
+        <div>
+          <p><b>Medium</b>Height: 20px</p>
+          <svg viewBox="0 0 220 98" style="--bw:220" role="img" aria-label="PXL brand mark, medium"><use href="#logo" style="" transform="translate(110.0 49.0)  scale(0.3241) translate(-963.35 -540)"/></svg>
+        </div>
+        <div>
+          <p><b>Small</b>Height: 10px</p>
+          <svg viewBox="0 0 165 74" style="--bw:165" role="img" aria-label="PXL brand mark, small" class="heavy"><use href="#logo" style="" transform="translate(82.5 37.0)  scale(0.2389) translate(-963.35 -540)"/></svg>
+        </div>
+      </div>
+      <div class="copy" style="--w:430">
+        <h2 id="t9">Scalability</h2>
+        <p>Our brand mark is designed to be legible at all sizes. In order to preserve legibility, our brand mark is redrawn a bit thicker at sizes less than 20px in height. Use appropriate logo based on size to be displayed. Our larger lockups should never be scaled down to smaller sizes. As a general rule, never display our wordmark under 10px in height.</p>
+      </div>
+    </div>
+  </section>
 
-  // Waits for the intro, and never restarts halfway through a replay
-  svg.querySelector('.hit').addEventListener('pointerenter', () => {
-    if (opts.hover && !busy && !still.matches) run(seekHover, hoverLength());
-  });
+  <section class="page mist" id="clear-space" data-n="10" data-label="Brand mark" aria-labelledby="t10">
+    <div class="stage">
+      <svg class="art clear" viewBox="527 0 913 482" role="img" aria-label="The PXL brand mark with clear space on every side equal to its cap height, marked c">
+        <circle class="rule" cx="600.5" cy="115" r="73.2"/><circle class="rule" cx="600.5" cy="115" r="52"/><circle class="rule" cx="600.5" cy="261.5" r="73.2"/><circle class="fill" cx="600.5" cy="261.5" r="52"/><circle class="rule" cx="600.5" cy="408" r="73.2"/><circle class="rule" cx="600.5" cy="408" r="52"/><circle class="rule" cx="1325" cy="115" r="73.2"/><circle class="rule" cx="1325" cy="115" r="52"/><circle class="rule" cx="1325" cy="261.5" r="73.2"/><circle class="fill" cx="1325" cy="261.5" r="52"/><circle class="rule" cx="1325" cy="408" r="73.2"/><circle class="rule" cx="1325" cy="408" r="52"/>
+        <path class="rule" d="M527.5 -1600V481M673.5 -1600V481M1251.5 -1600V481M1398.5 -1600V481M527.5 41.5H3040M527.5 188.5H3040M527.5 334.5H3040M527.5 481H3040M527.5 188.5L673.5 334.5M673.5 188.5L527.5 334.5M1251.5 188.5L1398.5 334.5M1398.5 188.5L1251.5 334.5"/>
+        <use href="#logo" style="" transform="translate(962.6 261.5)  scale(1.5875) translate(-963.35 -540)"/>
+        <text x="600.5" y="21">c</text><text x="1325" y="21">c</text><text x="1421" y="115">c</text><text x="1421" y="261.5">c</text><text x="1421" y="408">c</text>
+      </svg>
+      <div class="copy" style="--w:372">
+        <h2 id="t10">Clear space</h2>
+        <p>The clear space is the minimum area around the logo that should be cleared of any elements and is defined by the cap height (c) of the brand mark.</p>
+      </div>
+    </div>
+  </section>
 
-  if (still.matches) seek(duration()); else play();
-  return { opts, play, stop, seek, duration, seekHover, hoverLength };
-})();
-</script>
+  <section class="page mist" id="symbol" data-n="11" data-label="Brand mark" aria-labelledby="t11">
+    <div class="stage">
+      <svg class="art sym" viewBox="807 0 633 635" role="img" aria-label="The X symbol in a square, with clear space the size of the square on every side">
+        <circle class="rule" cx="898.9" cy="176.8" r="91.3"/><circle class="rule" cx="898.9" cy="359.6" r="91.3"/><circle class="rule" cx="898.9" cy="542.4" r="91.3"/><circle class="rule" cx="1081.7" cy="176.8" r="91.3"/><circle class="rule" cx="1081.7" cy="542.4" r="91.3"/><circle class="rule" cx="1264.4" cy="176.8" r="91.3"/><circle class="rule" cx="1264.4" cy="359.6" r="91.3"/><circle class="rule" cx="1264.4" cy="542.4" r="91.3"/><circle class="fill" cx="1081.7" cy="176.8" r="64.5"/><circle class="fill" cx="898.9" cy="359.6" r="64.5"/><circle class="fill" cx="1264.4" cy="359.6" r="64.5"/><circle class="fill" cx="1081.7" cy="542.4" r="64.5"/>
+        <path class="rule" d="M807.5 -1600V633.7M990.3 -1600V633.7M1173 -1600V633.7M1355.8 -1600V633.7M807.5 85.5H3040M807.5 268.2H3040M807.5 451H3040M807.5 633.7H3040M990.3 85.5L1173 268.2M1173 85.5L990.3 268.2M807.5 268.2L990.3 451M990.3 268.2L807.5 451M1173 268.2L1355.8 451M1355.8 268.2L1173 451M990.3 451L1173 633.7M1173 451L990.3 633.7"/>
+        <rect x="990.8" y="268.7" width="181.7" height="181.8" rx="22" style="fill:var(--white)"/>
+        <use href="#logo-x" transform="translate(1081.6 359.6) scale(1.255) translate(-960 -540)"/>
+      </svg>
+      <div class="copy" style="--w:372">
+        <h2 id="t11">Symbol</h2>
+        <p>Our shorthand ‘X’ symbol of the brand mark should only be used when there is not enough room to fit the brand mark comfortably.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page mist" id="practices-to-avoid" data-n="12" data-label="Brand mark" aria-labelledby="t12">
+    <div class="stage">
+      <ul class="donts">
+        <li>
+          <svg viewBox="0 0 273 121" aria-hidden="true"><use href="#logo" style="" transform="translate(136.5 60.5) rotate(-8) scale(0.2472) translate(-963.35 -540)"/><g class="no"><rect y="100" width="21" height="21"/><path d="M6.5 106.5l8 8m0-8l-8 8"/></g></svg>
+          <p>Don’t rotate the logo.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 273 121" aria-hidden="true"><use href="#logo" style="" transform="translate(136.5 60.5) scale(1.42 1) scale(0.2472) translate(-963.35 -540)"/><g class="no"><rect y="100" width="21" height="21"/><path d="M6.5 106.5l8 8m0-8l-8 8"/></g></svg>
+          <p>Don’t squash or stretch the logo.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 273 121" aria-hidden="true"><g transform="translate(136.5 60.5) scale(.2692) translate(-963.35 -540)"><use href="#logo-pl"/><use href="#logo-x" transform="translate(960 540) scale(1.36) translate(-960 -540)"/></g><g class="no"><rect y="100" width="21" height="21"/><path d="M6.5 106.5l8 8m0-8l-8 8"/></g></svg>
+          <p>Don’t resize any part.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 273 121" aria-hidden="true"><use href="#logo" style="--pl:#ff00ff;--xr:#ff00ff;--xg:#ff00ff;--xb:#ff00ff;--xk:#ff00ff" transform="translate(136.5 60.5)  scale(0.2472) translate(-963.35 -540)"/><g class="no"><rect y="100" width="21" height="21"/><path d="M6.5 106.5l8 8m0-8l-8 8"/></g></svg>
+          <p>Don’t use off-brand colors.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 273 121" aria-hidden="true"><g class="shadow"><use href="#logo" style="" transform="translate(136.5 60.5)  scale(0.2307) translate(-963.35 -540)"/></g><g class="no"><rect y="100" width="21" height="21"/><path d="M6.5 106.5l8 8m0-8l-8 8"/></g></svg>
+          <p>Don’t apply drop shadows or any other effects.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 273 121" aria-hidden="true"><g class="waves"><use href="#wave" y="-6.0"/><use href="#wave" y="1.6"/><use href="#wave" y="9.2"/><use href="#wave" y="16.8"/><use href="#wave" y="24.4"/><use href="#wave" y="32.0"/><use href="#wave" y="39.6"/><use href="#wave" y="47.2"/><use href="#wave" y="54.8"/><use href="#wave" y="62.4"/><use href="#wave" y="70.0"/><use href="#wave" y="77.6"/><use href="#wave" y="85.2"/><use href="#wave" y="92.8"/><use href="#wave" y="100.4"/><use href="#wave" y="108.0"/><use href="#wave" y="115.6"/><use href="#wave" y="123.2"/><use href="#wave" y="130.8"/></g><use href="#logo" style="--pl:#000;--xk:#000" transform="translate(136.5 60.5)  scale(0.2307) translate(-963.35 -540)"/><g class="no"><rect y="100" width="21" height="21"/><path d="M6.5 106.5l8 8m0-8l-8 8"/></g></svg>
+          <p>Don’t use the logo against a busy, textured background.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 273 121" aria-hidden="true"><use href="#logo" style="--xr:var(--blue);--xg:var(--black);--xb:var(--red);--xk:var(--green)" transform="translate(136.5 60.5)  scale(0.2307) translate(-963.35 -540)"/><g class="no"><rect y="100" width="21" height="21"/><path d="M6.5 106.5l8 8m0-8l-8 8"/></g></svg>
+          <p>Don’t change the order of colors on the X.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 273 121" aria-hidden="true"><use href="#logo" style="--pl:none;--xr:none;--xg:none;--xb:none;--xk:none;stroke-width:3;--pl-line:#8a8a8a;--xr-line:#8a8a8a;--xg-line:#8a8a8a;--xb-line:#8a8a8a;--xk-line:#8a8a8a" transform="translate(136.5 60.5)  scale(0.2472) translate(-963.35 -540)"/><g class="no"><rect y="100" width="21" height="21"/><path d="M6.5 106.5l8 8m0-8l-8 8"/></g></svg>
+          <p>Don’t outline the logo.</p>
+        </li>
+      </ul>
+      <div class="copy" style="--w:530">
+        <h2 id="t12">Practices to avoid</h2>
+        <p>It is essential to maintain the overall integrity of the PXL brand mark. Here are some examples of how not to use the logo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page divider" id="colors" data-n="13" data-label="Brand guide" data-light aria-labelledby="t13">
+    <div class="stage">
+      <h2 id="t13" style="--size:96">Colors</h2>
+    </div>
+  </section>
+
+  <section class="page mist" id="use-of-color" data-n="14" data-label="Colors" aria-labelledby="t14">
+    <div class="stage">
+      <div class="swatches">
+        <dl style="--c:var(--red);--i:0" data-hex="EC4137" aria-label="Red">
+          <div><dt>HEX</dt><dd>EC4137</dd></div>
+          <div><dt>HSB</dt><dd>2, 76, 92</dd></div>
+          <div><dt>RGB</dt><dd>236, 65, 55</dd></div>
+        </dl>
+        <dl style="--c:var(--green);--i:1" data-hex="34A855" aria-label="Green">
+          <div><dt>HEX</dt><dd>34A855</dd></div>
+          <div><dt>HSB</dt><dd>136, 69, 65</dd></div>
+          <div><dt>RGB</dt><dd>52, 168, 85</dd></div>
+        </dl>
+        <dl style="--c:var(--black);--i:2" data-hex="222222" aria-label="Black">
+          <div><dt>HEX</dt><dd>222222</dd></div>
+          <div><dt>HSB</dt><dd>136, 0, 13</dd></div>
+          <div><dt>RGB</dt><dd>34, 34, 34</dd></div>
+        </dl>
+        <dl style="--c:var(--blue);--i:3" data-hex="4388F0" aria-label="Blue">
+          <div><dt>HEX</dt><dd>4388F0</dd></div>
+          <div><dt>HSB</dt><dd>216, 71, 94</dd></div>
+          <div><dt>RGB</dt><dd>67, 136, 240</dd></div>
+        </dl>
+      </div>
+      <div class="copy" style="--w:372">
+        <h2 id="t14">Use of color</h2>
+        <p>Color plays an integral role in representing the PXL brand. Use black as the dominant color with red, green and blue used as accent colors.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page mist" id="proportions" data-n="15" data-label="Colors" aria-labelledby="t15">
+    <div class="stage">
+      <div class="mixes">
+        <div class="mix"><i style="--p:76;--c:var(--black)"></i><i style="--p:8;--c:var(--red)"></i><i style="--p:8;--c:var(--green)"></i><i style="--p:8;--c:var(--blue)"></i><span>76%</span><span>8%</span><span>8%</span><span>8%</span></div>
+        <div class="mix"><i style="--p:76;--c:var(--white)"></i><i style="--p:8;--c:var(--red)"></i><i style="--p:8;--c:var(--green)"></i><i style="--p:8;--c:var(--blue)"></i><span>76%</span><span>8%</span><span>8%</span><span>8%</span></div>
+      </div>
+      <div class="copy" style="--w:372">
+        <h2 id="t15">Proportions</h2>
+        <p>Apply these color proportions on any layout or collateral designs. Color accents red, blue and green should be used sparingly.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page mist" id="contrast-with-headers" data-n="16" data-label="Colors" aria-labelledby="t16">
+    <div class="stage">
+      <div class="contrast headers" data-need="3">
+        <figure class="on-red">
+          <div class="samples" style="--c:var(--red)"><div style="--t:#ffffff"><b>AB</b><span></span></div><div style="--t:#fce5cd"><b>AB</b><span></span></div><div style="--t:#fdbfbf"><b>AB</b><span></span></div></div>
+          <figcaption>Avoid using white text on a red background unless text is displayed at a large size.</figcaption>
+        </figure>
+        <figure class="on-green">
+          <div class="samples" style="--c:var(--green)"><div style="--t:#f2f2f2"><b>AB</b><span></span></div><div style="--t:#d9d9d9"><b>AB</b><span></span></div><div style="--t:#b6d7a8"><b>AB</b><span></span></div></div>
+          <figcaption>Avoid using white text on a green background.</figcaption>
+        </figure>
+        <figure class="on-blue">
+          <div class="samples" style="--c:var(--blue)"><div style="--t:#ffffff"><b>AB</b><span></span></div><div style="--t:#c9daf8"><b>AB</b><span></span></div><div style="--t:#6d9eeb"><b>AB</b><span></span></div></div>
+          <figcaption>Avoid using white text on a blue background unless text is displayed at a large size.</figcaption>
+        </figure>
+        <figure class="on-black">
+          <div class="samples" style="--c:var(--black)"><div style="--t:#ffffff"><b>AB</b><span></span></div><div style="--t:#999999"><b>AB</b><span></span></div><div style="--t:#767676"><b>AB</b><span></span></div></div>
+          <figcaption>White and gray headers are safe on a black background.</figcaption>
+        </figure>
+        <figure class="on-white">
+          <div class="samples" style="--c:var(--white)"><div style="--t:var(--black)"><b>AB</b><span></span></div><div style="--t:#999999"><b>AB</b><span></span></div><div style="--t:#cccccc"><b>AB</b><span></span></div></div>
+          <figcaption>Use black for headers on a white background. Light grays don’t pass.</figcaption>
+        </figure>
+      </div>
+      <div class="copy" style="--w:372">
+        <h2 id="t16">Contrast<br>with headers</h2>
+        <p>Contrast between text color and background should be used at a contrast ratio of <b>3:1</b> or greater for larger text according to <b>WCAG AA</b> requirements.</p>
+      </div>
+      <p class="passing">WCAG AA passing ratios<b>AB - 3:1</b></p>
+    </div>
+  </section>
+
+  <section class="page mist" id="contrast-with-copy" data-n="17" data-label="Colors" aria-labelledby="t17">
+    <div class="stage">
+      <div class="contrast body" data-need="4.5">
+        <figure class="on-red">
+          <div class="samples" style="--c:var(--red)"><div style="--t:#ffffff"><b>Ab</b><span></span></div><div style="--t:#fce5cd"><b>Ab</b><span></span></div><div style="--t:#fdbfbf"><b>Ab</b><span></span></div></div>
+          <figcaption>Avoid using white text on a red background unless text is really large.</figcaption>
+        </figure>
+        <figure class="on-green">
+          <div class="samples" style="--c:var(--green)"><div style="--t:#f2f2f2"><b>Ab</b><span></span></div><div style="--t:#d9d9d9"><b>Ab</b><span></span></div><div style="--t:#b6d7a8"><b>Ab</b><span></span></div></div>
+          <figcaption>Avoid using white text on a green background unless text is really large.</figcaption>
+        </figure>
+        <figure class="on-blue">
+          <div class="samples" style="--c:var(--blue)"><div style="--t:#ffffff"><b>Ab</b><span></span></div><div style="--t:#c9daf8"><b>Ab</b><span></span></div><div style="--t:#6d9eeb"><b>Ab</b><span></span></div></div>
+          <figcaption>Avoid using white text on a blue background unless text is really large.</figcaption>
+        </figure>
+        <figure class="on-black">
+          <div class="samples" style="--c:var(--black)"><div style="--t:#ffffff"><b>Ab</b><span></span></div><div style="--t:#999999"><b>Ab</b><span></span></div><div style="--t:#767676"><b>Ab</b><span></span></div></div>
+          <figcaption>Use white or light gray for copy on a black background.</figcaption>
+        </figure>
+        <figure class="on-white">
+          <div class="samples" style="--c:var(--white)"><div style="--t:var(--black)"><b>Ab</b><span></span></div><div style="--t:#999999"><b>Ab</b><span></span></div><div style="--t:#cccccc"><b>Ab</b><span></span></div></div>
+          <figcaption>Use black for copy on a white background. Light grays don’t pass.</figcaption>
+        </figure>
+      </div>
+      <div class="copy" style="--w:372">
+        <h2 id="t17">Contrast<br>with copy</h2>
+        <p>Contrast between text color and background should be used at a contrast ratio of <b>4.5:1</b> or greater for normal text according to <b>WCAG AA</b> requirements.</p>
+      </div>
+      <p class="passing">WCAG AA passing ratios<b>Ab - 4.5:1</b></p>
+    </div>
+  </section>
+
+  <section class="page divider" id="typography" data-n="18" data-label="Brand guide" data-light aria-labelledby="t18">
+    <div class="stage">
+      <h2 id="t18" style="--size:96">Typography</h2>
+    </div>
+  </section>
+
+  <section class="page mist" id="font-family" data-n="19" data-label="Typography" aria-labelledby="t19">
+    <div class="stage">
+      <dl class="glyphs">
+        <div style="font-weight:700"><dt>Bold</dt><dd>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>1234567890!@#$%^&amp;*()</dd></div>
+        <div><dt>Normal</dt><dd>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>1234567890!@#$%^&amp;*()</dd></div>
+      </dl>
+      <div class="faces">
+        <p><b>Black 48 pts</b><span style="--size:96;font-weight:900">MONTSERRAT</span></p>
+        <p><b>Black 32 pts</b><span style="--size:64;font-weight:900">MONTSERRAT</span></p>
+        <p><b>Bold 24 pts</b><span style="--size:48;font-weight:700">Montserrat</span></p>
+        <p><b>Semi bold 18 pts</b><span style="--size:36;font-weight:600">Montserrat</span></p>
+        <p><b>Normal 15 pts</b><span style="--size:30;font-weight:400">Montserrat</span></p>
+        <p><b>Normal 12 pts</b><span style="--size:24;font-weight:400">Montserrat</span></p>
+      </div>
+      <div class="copy" style="--w:384">
+        <h2 id="t19">Font family</h2>
+        <p>Montserrat offers versatility with weight and style that helps build hierarchy and structure with a design. In the interest of consistency, we limit usage to Black, Bold, Semi-bold and Normal.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page mist" id="type-setting" data-n="20" data-label="Typography" aria-labelledby="t20">
+    <div class="stage">
+      <div class="styles">
+        <div>
+          <dl><div><dt>Size</dt><dd>108</dd></div><div><dt>Leading</dt><dd>91</dd></div><div><dt>Tracking</dt><dd>0</dd></div></dl>
+          <p style="--size:108;line-height:0.843;font-weight:900">HEADLINE</p>
+        </div>
+        <div>
+          <dl><div><dt>Size</dt><dd>78</dd></div><div><dt>Leading</dt><dd>66</dd></div><div><dt>Tracking</dt><dd>0</dd></div></dl>
+          <p style="--size:78;line-height:0.846;font-weight:900">HEADLINE</p>
+        </div>
+        <div>
+          <dl><div><dt>Size</dt><dd>36</dd></div><div><dt>Leading</dt><dd>43</dd></div><div><dt>Tracking</dt><dd>0</dd></div></dl>
+          <p style="--size:36;line-height:1.194;font-weight:500">Sub-headlines</p>
+        </div>
+        <div>
+          <dl><div><dt>Size</dt><dd>22</dd></div><div><dt>Leading</dt><dd>29</dd></div><div><dt>Tracking</dt><dd>0</dd></div></dl>
+          <p style="--size:22;line-height:1.318;font-weight:400">Lorem ipsum dolor sit amet, consectetur sed do eius.</p>
+        </div>
+        <div>
+          <dl><div><dt>Size</dt><dd>14</dd></div><div><dt>Leading</dt><dd>25</dd></div><div><dt>Tracking</dt><dd>0</dd></div></dl>
+          <p style="--size:14;line-height:1.786;font-weight:400">Our initiatives make a lasting impression and keep consumers talking. Whether on or offline, we deliver entirely bespoke experiences that are the keystones for campaigns, and that amplify existing conversation. Our own metaverse-style platform, VX we can build your own custom environments. Amplify existing conversation. Our own metaverse-style platform, VX we can build your own custom environments.</p>
+        </div>
+        <div>
+          <dl><div><dt>Size</dt><dd>12</dd></div><div><dt>Leading</dt><dd>22</dd></div><div><dt>Tracking</dt><dd>0</dd></div></dl>
+          <p style="--size:12;line-height:1.833;font-weight:400">Our initiatives make a lasting impression and keep consumers talking. Whether on or offline, we deliver entirely bespoke experiences that are the keystones for campaigns, and that amplify existing conversation. Our own metaverse-style platform, VX we can build your own custom environments.</p>
+        </div>
+      </div>
+      <div class="copy" style="--w:384">
+        <h2 id="t20">Type setting</h2>
+        <p>Maintaining consistent and appropriate type setting is essential. Headlines, subheadlines, and body copy should be formatted as shown. When possible, headlines should be kerned to ensure even spacing.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="bar">
+  <button class="home" id="home" aria-label="PXL, back to the cover"><svg class="logo" viewBox="781.3 493.4 364.1 93.2" aria-hidden="true"><use href="#mark"/></svg></button>
+  <button class="menu" id="menu" aria-haspopup="dialog"><svg viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 1H14M0 5H14M0 9H14"/></svg><span id="label">Brand guide</span></button>
+  <span class="num" id="num">1</span>
+  <button class="step" id="prev" aria-label="Previous page"><svg viewBox="0 0 9 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 1L1 8L8 15"/></svg></button>
+  <button class="step" id="next" aria-label="Next page"><svg viewBox="0 0 9 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 1L8 8L1 15"/></svg></button>
+  <div class="line" aria-hidden="true"><i id="progress"></i></div>
+</div>
+
+<dialog id="contents" aria-labelledby="tc">
+  <header>
+    <h2 id="tc">Brand<br>guidelines</h2>
+    <button class="close" id="close" aria-label="Close contents"><svg class="symbol" viewBox="913.4 493.4 93.2 93.2" aria-hidden="true"><use href="#mark-x"/></svg></button>
+  </header>
+  <button class="replay" id="replay"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0L12 7L0 14Z"/></svg>Play the logo animation</button>
+  <nav id="toc" class="toc"></nav>
+</dialog>
+
+<div id="intro">
+  <svg id="pxl" viewBox="0 0 1920 1080" role="img" aria-label="PXL">
+    <g class="guides"></g>
+    <g class="ink"></g>
+  </svg>
+  <button id="skip">Skip intro</button>
+</div>
+
+<script src="logo.js"></script>
+<script src="book.js"></script>
 </body>
 </html>

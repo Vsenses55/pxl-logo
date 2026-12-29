@@ -1,15 +1,17 @@
-# PXL logo
+# PXL brand book
 
-The animated PXL logo as a single web page. No build step and no libraries: open `index.html` or host the folder as is.
+A 20-page brand book for desktop and mobile. No build step and no libraries: host the folder as is.
 
-- `index.html`: the page, the logo shapes and the animation
-- `favicon.svg`: the tab icon
+- `index.html`: the pages and their text
+- `colors.css`: every color. Change one here and everything that uses it follows, including the color and contrast numbers
+- `style.css`: layout for phone, tablet and desktop
+- `logo.js`: the logo animation
+- `book.js`: moving between pages, the contents panel and the intro
+- `img`, `fonts`: the two photo collages and Montserrat
 
-The settings are at the top of the script in `index.html`:
+Each page has its own link, such as `#use-of-color`. Links to a page skip the animation.
 
-- `guides`: draw the guide lines during the intro
-- `leadIn`: seconds of guide lines before the first color appears
-- `hover`: replay the letters on hover or tap
-- `speed`: 1 is normal speed
+Two other folders:
 
-The background color is `#faf5eb`, set in the `<style>` block and in the `theme-color` tag.
+- `animation`: the logo animation on its own page
+- `brand-book`: sends links to the old address, `/brand-book/`, to the main page
