@@ -159,9 +159,9 @@ h1 b { display: block; font-weight: inherit; }
 .ink path { fill: none; stroke-width: 16.4; stroke-linecap: round; stroke-linejoin: round; transition: stroke .22s; }
 .ink.white path { stroke: var(--white) !important; }
 .hit { fill: none; pointer-events: all; }
-#enter { --below: calc(24px + min(100vw / 1920, 100vh / 1080) * 150); position: absolute; left: 50%; top: calc(50% + var(--below)); transform: translateX(-50%); min-height: 56px; padding: 0 34px; background: var(--black); border: 2px solid var(--black); color: var(--white); font-size: 16px; font-weight: 800; letter-spacing: .04em; white-space: nowrap; transition: background .2s, color .2s; }
+#enter { --below: calc(24px + min(100vw / 1920, 100vh / 1080) * 150); position: absolute; left: 50%; top: calc(50% + var(--below)); transform: translateX(-50%); min-height: 56px; padding: 0 34px; font-size: 13px; font-weight: 600; color: #515050; white-space: nowrap; transition: opacity .2s; }
 #pxl.close ~ #enter { --below: calc(24px + 22vw); }
-#enter:hover { background: transparent; color: var(--black); }
+#enter:hover { opacity: .6; }
 
 /* ---------- Arrivals: shapes move in the first time a page is shown ---------- */
 @media (prefers-reduced-motion: no-preference) {
@@ -227,10 +227,10 @@ h1 b { display: block; font-weight: inherit; }
 
   .art { position: absolute; max-width: none; margin: 0; }
   .build { left: calc(109 * var(--u)); top: calc(79 * var(--u)); width: calc(1222 * var(--u)); }
-  /* The bottom line sits on the baseline of the last line of copy */
+  /* On Clear space and Symbol, the bottom line sits on the baseline of the last line of copy */
   .clear { left: calc(527 * var(--u)); bottom: calc(111 * var(--u) + .5265 * max(14px, 14 * var(--u))); width: calc(913 * var(--u)); }
   .clear text { font-size: 14px; }
-  .sym { left: calc(807 * var(--u)); top: 0; width: calc(633 * var(--u)); }
+  .sym { left: calc(807 * var(--u)); bottom: calc(110.7 * var(--u) + .5265 * max(14px, 14 * var(--u))); width: calc(633 * var(--u)); }
 
   .sizes { --s: var(--u); position: absolute; left: calc(786 * var(--u)); top: calc(80 * var(--u)); max-width: none; margin: 0; }
   .sizes p { font-size: max(12px, calc(12 * var(--u))); padding-bottom: calc(8 * var(--u)); }
