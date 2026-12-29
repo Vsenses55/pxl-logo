@@ -87,8 +87,12 @@ h1 b { display: block; font-weight: inherit; }
 .art { width: 100%; max-width: 720px; height: auto; margin: 0 auto 48px; overflow: visible; }
 .rule { fill: none; stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .fill { fill: var(--disc); }
-.clear, .sym { width: calc(100% + 24px); max-width: none; margin-top: -56px; }
-.clear text { font: 600 26px Montserrat, sans-serif; fill: var(--quiet); text-anchor: middle; dominant-baseline: central; }
+/* Clear space and Symbol: the lines run to the edges of the page and break around the text */
+.clear { width: 88%; max-width: 520px; transform: translateX(2.3%); }
+.sym { width: 66%; max-width: 330px; margin-top: -16px; transform: translateX(6.7%); }
+#clear-space .copy, #symbol .copy { position: relative; z-index: 1; }
+#clear-space .copy::before, #symbol .copy::before { content: ''; position: absolute; z-index: -1; inset: -20px -100vw -200px; background: var(--bar); }
+.clear text { font: 600 32px Montserrat, sans-serif; fill: var(--quiet); text-anchor: middle; dominant-baseline: central; }
 
 .sizes { --s: calc((min(100vw, 768px) - 48px) / 544); max-width: 720px; margin: 0 auto 48px; display: grid; gap: calc(44 * var(--s)); }
 .sizes div { display: flex; align-items: center; }
@@ -159,9 +163,9 @@ h1 b { display: block; font-weight: inherit; }
 .ink path { fill: none; stroke-width: 16.4; stroke-linecap: round; stroke-linejoin: round; transition: stroke .22s; }
 .ink.white path { stroke: var(--white) !important; }
 .hit { fill: none; pointer-events: all; }
-#enter { --below: calc(24px + min(100vw / 1920, 100vh / 1080) * 150); position: absolute; left: 50%; top: calc(50% + var(--below)); transform: translateX(-50%); min-height: 56px; padding: 0 34px; font-size: 13px; font-weight: 600; color: #515050; white-space: nowrap; transition: opacity .2s; }
+#enter { --below: calc(24px + min(100vw / 1920, 100vh / 1080) * 150); position: absolute; left: 50%; top: calc(50% + var(--below)); transform: translateX(-50%); min-height: 48px; padding: 0 28px; border-radius: 24px; background: var(--white); box-shadow: 0 1px 3px rgb(0 0 0 / .1); color: var(--black); font-size: 13px; font-weight: 700; letter-spacing: .03em; white-space: nowrap; transition: background .2s, color .2s; }
 #pxl.close ~ #enter { --below: calc(24px + 22vw); }
-#enter:hover { opacity: .6; }
+#enter:hover { background: var(--black); color: var(--white); }
 
 /* ---------- Arrivals: shapes move in the first time a page is shown ---------- */
 @media (prefers-reduced-motion: no-preference) {
@@ -181,7 +185,7 @@ h1 b { display: block; font-weight: inherit; }
   .sizes { --s: calc((min(100vw, 816px) - 96px) / 544); }
   .faces { --s: calc((min(100vw, 816px) - 96px) / 724); }
   .styles { --s: calc((min(100vw, 816px) - 96px) / 604); }
-  .clear, .sym { width: calc(100% + 48px); }
+  .clear text { font-size: 24px; }
   .contrast { grid-template-columns: 1fr 1fr; }
   .contrast .on-red { grid-column: 1 / -1; }
   .donts { grid-template-columns: repeat(4, 1fr); }
@@ -227,10 +231,13 @@ h1 b { display: block; font-weight: inherit; }
 
   .art { position: absolute; max-width: none; margin: 0; }
   .build { left: calc(109 * var(--u)); top: calc(79 * var(--u)); width: calc(1222 * var(--u)); }
-  /* On Clear space and Symbol, the bottom line sits on the baseline of the last line of copy */
-  .clear { left: calc(527 * var(--u)); bottom: calc(111 * var(--u) + .5265 * max(14px, 14 * var(--u))); width: calc(913 * var(--u)); }
+  /* The bottom line runs just under the last line of copy */
+  .clear { left: calc(527 * var(--u)); bottom: calc(105 * var(--u)); transform: none; max-width: none; width: calc(913 * var(--u)); }
   .clear text { font-size: 14px; }
-  .sym { left: calc(807 * var(--u)); bottom: calc(110.7 * var(--u) + .5265 * max(14px, 14 * var(--u))); width: calc(633 * var(--u)); }
+  #clear-space .copy, #symbol .copy { position: absolute; }
+  #clear-space .copy::before, #symbol .copy::before { inset: 2px -12px 0; }
+  #clear-space::after, #symbol::after { content: ''; position: absolute; right: 24px; bottom: 0; width: 280px; height: 56px; background: var(--bar); }   /* keeps the lines out of the menu */
+  .sym { left: calc(807 * var(--u)); bottom: calc(104.7 * var(--u)); transform: none; max-width: none; margin: 0; width: calc(633 * var(--u)); }
 
   .sizes { --s: var(--u); position: absolute; left: calc(786 * var(--u)); top: calc(80 * var(--u)); max-width: none; margin: 0; }
   .sizes p { font-size: max(12px, calc(12 * var(--u))); padding-bottom: calc(8 * var(--u)); }
