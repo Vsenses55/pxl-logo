@@ -1,0 +1,35 @@
+/* PXL brand colors. Change a value here and every element that uses it follows,
+   including the numbers on the "Use of color" and "Contrast" pages. */
+:root {
+  --red:   #ec4137;
+  --green: #34a855;
+  --blue:  #4388f0;
+  --black: #222222;
+
+  --intro: #faf5eb;   /* behind the logo animation */
+  --white: #ffffff;   /* photo pages */
+  --mist:  #f8f9fb;   /* brand mark and color pages */
+  --night: #25262c;   /* section openers */
+  --title: #000000;
+  --copy:  #434343;
+  --quiet: #767676;   /* captions and small labels */
+  --line:  #d9dade;   /* construction lines and boxes */
+  --disc:  #ebebeb;   /* clear space circles */
+}
+
+/* One-off colors: these follow the brand colors above until you give them their own value. */
+:root {
+  --cover-background: var(--red);
+  --happen-arc:       var(--red);
+  --happen-zigzag:    var(--red);
+  --happen-arrow:     var(--green);
+  --happen-square:    var(--green);
+  --happen-cursor:    var(--blue);
+  --approach-story:   var(--red);
+  --inspiration-arc:       var(--red);
+  --inspiration-triangles: var(--red);
+  --inspiration-zigzag:    var(--green);
+  --inspiration-x:         var(--green);
+  --inspiration-square:    var(--green);
+  --inspiration-cursor:    var(--blue);
+}
