@@ -11,6 +11,7 @@ $('toc').append(...$('book-toc').cloneNode(true).children);
 
 // ---------- Moving between pages ----------
 let current = -1;
+const indexLinks = $('book-toc'), indexPage = pages.indexOf(indexLinks.closest('.page'));
 function show(i) {
   if (i === current) return;
   current = i;
@@ -22,18 +23,23 @@ function show(i) {
   $('progress').style.transform = `scaleX(${(i + 1) / pages.length})`;
   $('prev').setAttribute('aria-label', i ? 'Previous page' : 'Back to the animation');
   $('next').disabled = i === pages.length - 1;
+  indexLinks.inert = isDeck.matches && i !== indexPage;   // Tab skips its links while the page is off screen
   try { history.replaceState(null, '', '#' + p.id); } catch {}
 }
+// On desktop the deck holds its place by page number, not by a scroll position, so resizing can't move it
 function go(i, jump) {
   i = Math.max(0, Math.min(pages.length - 1, i));
-  const behavior = jump || still.matches ? 'instant' : 'smooth';
-  if (isDeck.matches) deck.scrollTo({ left: pages[i].offsetLeft, behavior });
-  else scrollTo({ top: pages[i].offsetTop, behavior });
+  if (isDeck.matches) {
+    deck.classList.toggle('jump', !!jump);
+    deck.style.setProperty('--page', i);
+    scrollTo({ left: 0, top: 0, behavior: 'instant' });
+    show(i);
+  } else scrollTo({ top: pages[i].offsetTop, behavior: jump || still.matches ? 'instant' : 'smooth' });
 }
 const find = hash => pages.findIndex(p => '#' + p.id === hash);
 
-// The page under the middle of the screen is the current one
-const middle = new IntersectionObserver(list => list.forEach(e => e.isIntersecting && show(pages.indexOf(e.target))), { rootMargin: '-50% -49.9% -49.9% -50%' });
+// While scrolling down on phones and tablets, the page under the middle of the screen is the current one
+const middle = new IntersectionObserver(list => isDeck.matches || list.forEach(e => e.isIntersecting && show(pages.indexOf(e.target))), { rootMargin: '-50% -49.9% -49.9% -50%' });
 // Shapes move in when a page is first shown
 const arrive = new IntersectionObserver(list => list.forEach(e => {
   if (e.isIntersecting) { e.target.classList.remove('wait'); arrive.unobserve(e.target); }
@@ -47,15 +53,25 @@ $('next').onclick = () => go(current + 1);
 $('home').onclick = () => current ? go(0) : playIntro();
 addEventListener('hashchange', () => { const i = find(location.hash); if (i >= 0 && i !== current) go(i); });
 
-// Keep the same page in view when the window changes size or turns
-let settle;
-addEventListener('resize', () => {
-  const keep = current;
-  if (!isDeck.matches && !settle && deck.dataset.mode === 'scroll') return;
-  clearTimeout(settle);
-  settle = setTimeout(() => { settle = 0; go(keep, true); deck.dataset.mode = isDeck.matches ? 'deck' : 'scroll'; }, 80);
+// Keep the same spot in view when the window changes width or turns, or switches between the two layouts
+let width = innerWidth, wasDeck = isDeck.matches, spot = 0;   // spot: how far down the current page the screen's middle is
+const note = () => { const p = pages[current]; if (p) spot = (scrollY + innerHeight / 2 - p.offsetTop) / p.offsetHeight; };
+addEventListener('scroll', () => {
+  if (!isDeck.matches) { if (innerWidth === width) note(); return; }
+  if (!scrollX && !scrollY) return;
+  // The browser scrolled the deck itself, as "find in page" does: turn that into a page
+  const i = pages.findIndex(p => { const r = p.getBoundingClientRect(); return r.left <= innerWidth / 2 && r.right > innerWidth / 2; });
+  go(i < 0 ? current : i, true);
 });
-deck.dataset.mode = isDeck.matches ? 'deck' : 'scroll';
+addEventListener('resize', () => {
+  if (isDeck.matches) { if (!wasDeck) go(current, true); }
+  else if (wasDeck) { deck.style.removeProperty('--page'); indexLinks.inert = false; go(current, true); }
+  else if (innerWidth !== width) {
+    const p = pages[current];
+    scrollTo({ top: p.offsetTop + spot * p.offsetHeight - innerHeight / 2, behavior: 'instant' });
+  }
+  width = innerWidth; wasDeck = isDeck.matches;
+});
 
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey || contents.open || root.classList.contains('intro')) return;
@@ -65,21 +81,44 @@ addEventListener('keydown', e => {
   if (step) { e.preventDefault(); step === -1 ? back() : go(current + step); }
 });
 
-// One wheel turn or trackpad swipe moves one page; the swipe's fading tail is ignored
-let lastWheel = 0, lastSize = 0, locked = 0;
-function newSwipe(e) {
-  const now = e.timeStamp, size = Math.abs(e.deltaY) * (e.deltaMode ? 40 : 1);
-  const fresh = now - lastWheel > 160 || size > lastSize * 1.5 + 8 || (size >= 80 && size >= lastSize);
-  lastWheel = now; lastSize = size;
-  if (!fresh || now < locked || size < 4) return false;
-  locked = now + 800;
-  return true;
+// One wheel turn or trackpad swipe moves one page. A swipe keeps sending events for a second or two after the fingers
+// lift, so it only counts as a new one after a pause, a change of direction, or a clear pickup in speed.
+let wheelAt = 0, movedAt = 0, way = 0, speed = 0, peak = 0, low = 0;
+function swipe(e) {                          // 1: next, -1: back, 0: same swipe
+  const delta = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode ? 40 : 1);
+  if (!delta) return 0;
+  const now = e.timeStamp, gap = now - wheelAt, dir = Math.sign(delta);
+  const v = Math.abs(delta) / Math.min(100, Math.max(8, gap));
+  wheelAt = now;
+  let fresh = gap > 200;
+  if (fresh) speed = v;
+  else if (dir !== way) { if (Math.abs(delta) < 4) return 0; fresh = true; speed = v; }
+  else {
+    speed += (v - speed) * .35;
+    if (speed > peak) peak = low = speed; else low = Math.min(low, speed);   // low: the slowest since the peak
+    fresh = now - movedAt > 600 && low < peak * .35 && speed > low * 3 + .4;
+  }
+  if (!fresh || (dir === way && now - movedAt < 350)) return 0;
+  way = dir; movedAt = now; peak = low = speed;
+  return dir;
 }
 deck.addEventListener('wheel', e => {
-  if (!isDeck.matches || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+  if (!isDeck.matches || e.ctrlKey) return;
   e.preventDefault();
-  if (newSwipe(e)) e.deltaY < 0 ? back() : go(current + 1);
+  const dir = swipe(e);
+  if (dir) dir < 0 ? back() : go(current + 1);
 }, { passive: false });
+
+// The same on large touch screens, one page per swipe
+let touch;
+deck.addEventListener('touchstart', e => touch = e.touches.length === 1 ? e.touches[0] : null, { passive: true });
+deck.addEventListener('touchend', e => {
+  if (!isDeck.matches || !touch) return;
+  const end = e.changedTouches[0], x = touch.clientX - end.clientX, y = touch.clientY - end.clientY;
+  const far = Math.abs(x) > Math.abs(y) ? x : y;
+  touch = null;
+  if (Math.abs(far) > 40) far < 0 ? back() : go(current + 1);
+});
 
 // ---------- Contents panel ----------
 $('menu').onclick = () => contents.showModal();
@@ -125,11 +164,11 @@ for (const group of document.querySelectorAll('.contrast')) for (const box of gr
   }
 }
 
-// ---------- Intro: the logo animation plays, holds, and makes way for the cover ----------
+// ---------- Opening page: the logo animation plays and waits for the BRAND BOOK button ----------
 const coverLogo = PXL($('cover-logo'), { guides: false });
 coverLogo.seek(coverLogo.duration());
 
-const stage = $('pxl'), HOLD = 700, FADE = 350;          // milliseconds
+const stage = $('pxl'), FADE = 350;          // milliseconds
 let logo, timer;
 // Same framing as the approved animation on wide windows; closer in on upright screens so the logo isn't tiny
 function frame() {
@@ -145,31 +184,30 @@ function playIntro() {
   frame();
   root.classList.remove('leaving');
   root.classList.add('intro');
-  logo ??= PXL(stage, { hover: false });
-  logo.play(() => timer = setTimeout(leaveIntro, HOLD));
+  deck.inert = bar.inert = true;
+  logo ??= PXL(stage);                      // hovering or tapping the logo replays the letters
+  if (still.matches) logo.stop(logo.duration()); else logo.play();
 }
 function leaveIntro() {
   if (root.classList.contains('leaving')) return;
-  clearTimeout(timer);
   root.classList.add('leaving');
+  deck.inert = bar.inert = false;
   timer = setTimeout(() => {
     root.classList.remove('intro', 'leaving');
     logo.stop(logo.duration());
   }, still.matches ? 0 : FADE);
 }
-// A click, key, scroll or swipe moves on to the cover
-intro.addEventListener('click', leaveIntro);
-addEventListener('keydown', e => {
-  if (!root.classList.contains('intro') || e.defaultPrevented || e.repeat || e.metaKey || e.ctrlKey || e.altKey || e.key === 'Tab' || e.key === 'Shift') return;
+$('enter').onclick = leaveIntro;
+addEventListener('keydown', e => {          // the right arrow also opens the book
+  if (e.key !== 'ArrowRight' || !root.classList.contains('intro') || e.defaultPrevented || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
   e.preventDefault();
   leaveIntro();
 });
-intro.addEventListener('wheel', e => { e.preventDefault(); if (newSwipe(e)) leaveIntro(); }, { passive: false });
-intro.addEventListener('touchmove', e => { e.preventDefault(); leaveIntro(); }, { passive: false });
+for (const type of ['wheel', 'touchmove']) intro.addEventListener(type, e => { if (!e.ctrlKey) e.preventDefault(); }, { passive: false });
 $('replay').onclick = () => { contents.close(); playIntro(); };
 
 // A link to a page opens that page. The cover, or no page at all, starts with the animation.
 const first = find(location.hash);
 if (first > 0) { go(first, true); show(first); }
-else { show(0); if (!still.matches) playIntro(); }
+else { show(0); playIntro(); }
 }
