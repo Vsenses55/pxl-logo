@@ -131,6 +131,37 @@ for (const toc of [$('toc'), $('book-toc')]) toc.addEventListener('click', e => 
   go(find(a.getAttribute('href')), true);
 });
 
+// ---------- Pages 5 and 6: every few seconds one shape glides to another cell of the grid ----------
+const CELL = 90, REST = 1500, GLIDE = 1100;    // grid units, milliseconds
+for (const svg of document.querySelectorAll('.grid')) {
+  // The white lines show through a copy of the shapes, so each shape and its copy move together
+  const shapes = [...svg.querySelectorAll('.shapes > *')], copies = shapes.map(s => s.cloneNode());
+  svg.querySelector('clipPath').append(...copies);
+  const movers = shapes.flatMap((s, i) => {
+    if (!s.dataset.path) return [];
+    const [x, y] = s.tagName === 'rect' ? ['x', 'y'] : ['cx', 'cy'];
+    const path = s.dataset.path.split(' ').map(p => p.split(',').map(Number)), from = [+s.getAttribute(x), +s.getAttribute(y)];
+    const put = (a, b) => { for (const el of [s, copies[i]]) { el.setAttribute(x, from[0] + a * CELL); el.setAttribute(y, from[1] + b * CELL); } };
+    return [{ path, put, at: 0 }];
+  });
+  let turn = 0, raf = 0, wake = 0, run = 0;
+  const ease = t => t < .5 ? 8 * t ** 4 : 1 - 8 * (1 - t) ** 4;
+  const move = () => {
+    const m = movers[turn++ % movers.length], a = m.path[m.at], b = m.path[m.at = (m.at + 1) % m.path.length], start = performance.now(), id = run;
+    const frame = now => {
+      const t = Math.min(1, Math.max(0, (now - start) / GLIDE)), e = ease(t);
+      m.put(a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e);
+      if (t < 1) raf = requestAnimationFrame(frame); else if (id === run) wake = setTimeout(move, REST);
+    };
+    raf = requestAnimationFrame(frame);
+  };
+  // Runs only while the page is on screen; a glide under way finishes first
+  new IntersectionObserver(([e]) => {
+    run++; clearTimeout(wake);
+    if (e.isIntersecting && !still.matches) wake = setTimeout(move, 1800);
+  }, { threshold: .3 }).observe(svg.closest('.page'));
+}
+
 // ---------- Color numbers follow colors.css ----------
 const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
 const read = color => {

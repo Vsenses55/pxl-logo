@@ -20,16 +20,13 @@
 /* One-off colors: these follow the brand colors above until you give them their own value. */
 :root {
   --cover-background: var(--red);
-  --happen-arc:       var(--red);
-  --happen-zigzag:    var(--red);
-  --happen-arrow:     var(--green);
-  --happen-square:    var(--green);
-  --happen-cursor:    var(--blue);
   --approach-story:   var(--red);
-  --inspiration-arc:       var(--red);
-  --inspiration-triangles: var(--red);
-  --inspiration-zigzag:    var(--green);
-  --inspiration-x:         var(--green);
-  --inspiration-square:    var(--green);
-  --inspiration-cursor:    var(--blue);
+  --happen-blocks:     var(--black);
+  --happen-red:        var(--red);
+  --happen-blue:       var(--blue);
+  --happen-green:      var(--green);
+  --inspiration-disc:  var(--black);
+  --inspiration-red:   var(--red);
+  --inspiration-blue:  var(--blue);
+  --inspiration-green: var(--green);
 }

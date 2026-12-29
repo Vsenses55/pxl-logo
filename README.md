@@ -7,7 +7,7 @@ A 24-page brand book for desktop and mobile. No build step and no libraries: hos
 - `style.css`: layout for phone, tablet and desktop
 - `logo.js`: the logo animation
 - `book.js`: moving between pages, the contents panel and the intro
-- `img`, `fonts`: the photos and Montserrat
+- `img`, `fonts`: the photos on the presentation pages and Montserrat
 
 Each page has its own link, such as `#use-of-color`. Links to a page skip the animation.
 
