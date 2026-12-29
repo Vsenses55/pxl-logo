@@ -151,6 +151,22 @@ h1 b { display: block; font-weight: inherit; }
 .styles p { font-size: max(min(calc(10px + var(--size) * .5px), 28px), calc(var(--size) * var(--s))); overflow-wrap: break-word; }
 .styles > :last-child p { font-size: 14px; }
 
+/* ---------- Pages 22 to 24: presentation ---------- */
+img { display: block; height: auto; }
+.copy ul, .layout ul { margin-top: 1.2em; padding-left: 1.2em; color: var(--copy); }
+.copy li, .layout li { padding-left: .2em; }
+.copy li + li, .layout li + li { margin-top: .4em; }
+.devices { width: 100%; max-width: 560px; margin: 0 auto 32px; transform: translateX(3.5%); }
+.situations { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; max-width: 720px; margin: 0 auto 48px; }
+.situations img, .scene { width: 100%; object-fit: cover; }
+.scene { max-width: 720px; margin: 0 auto 48px; aspect-ratio: 1; object-position: 50% 70%; }
+#type-setting-and-imagery h2, .layout { max-width: 720px; margin-inline: auto; }
+.layout > div { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; border-top: 1px solid var(--line); margin-top: 28px; padding-top: 18px; }
+.layout p, .layout ul { margin-top: 0; }
+.layout p { color: var(--copy); }
+.layout .display { font-size: clamp(26px, 7vw, 42px); font-weight: 600; line-height: 1.2; letter-spacing: -.01em; color: var(--title); margin-bottom: .5em; }
+.layout .spec { font-size: 11px; font-weight: 600; line-height: 1.3; text-align: right; text-transform: uppercase; color: var(--quiet); padding-top: 6px; }
+
 /* ---------- Intro ---------- */
 #intro { position: fixed; inset: 0; z-index: 10; display: none; place-items: center; background: var(--intro); overflow: hidden; transition: opacity .35s; }
 .intro #intro { display: grid; }
@@ -174,6 +190,8 @@ h1 b { display: block; font-weight: inherit; }
   .js .accent { transition: transform .7s cubic-bezier(.2, .9, .2, 1.15) calc(.15s + var(--i) * 70ms), opacity .2s calc(.15s + var(--i) * 70ms); }
   .js .wait .accent { transform: var(--from); opacity: 0; }
 }
+
+@media (max-width: 599px) { #type-setting-and-imagery h2 br { display: none; } }
 
 /* ---------- Tablets ---------- */
 @media (min-width: 600px) {
@@ -219,7 +237,7 @@ h1 b { display: block; font-weight: inherit; }
   .index .sub { position: absolute; left: calc(559 * var(--u)); right: calc(135 * var(--u)); top: calc(76 * var(--u)); margin: 0; height: calc(80.6 * var(--u)); border-bottom: 3px solid; display: flex; align-items: end; padding-bottom: calc(14 * var(--u)); font-size: max(13px, calc(12 * var(--u))); }
   .index .toc { position: absolute; left: calc(559 * var(--u)); right: calc(135 * var(--u)); top: calc(186 * var(--u)); display: block; columns: 2; column-gap: calc(58 * var(--u)); }
   .index .toc section { border-top: 0; padding: 0 0 calc(30 * var(--u)); }
-  .index .toc section:nth-child(even) { border-top: 1px solid; padding-top: calc(22 * var(--u)); }
+  .index .toc section:nth-child(even), .index .toc section:nth-child(5) { border-top: 1px solid; padding-top: calc(22 * var(--u)); }
   .index .toc section:nth-child(3) { break-before: column; }
   .index .toc a { min-height: calc(29 * var(--u)); font-size: max(13px, calc(14.5 * var(--u))); }
   .index .toc h3 a { min-height: calc(40 * var(--u)); }
@@ -273,6 +291,18 @@ h1 b { display: block; font-weight: inherit; }
   .styles dl div { justify-content: space-between; }
   .styles p, .styles > :last-child p { font-size: max(11.5px, calc(var(--size) * var(--u))); }
   .styles > :nth-child(-n+2) p { margin: -.08em 0 0 -.04em; }
+
+  .copy li + li, .layout li + li { margin-top: 0; }
+  .devices { position: absolute; left: calc(664 * var(--u)); top: calc(150 * var(--u)); width: calc(692 * var(--u)); max-width: none; margin: 0; transform: none; }
+  .situations { position: absolute; left: calc(820 * var(--u)); top: calc(86 * var(--u)); width: calc(544 * var(--u)); max-width: none; margin: 0; gap: calc(4 * var(--u)); }
+  .situations img { height: calc(199.3 * var(--u)); }
+  /* The photo reaches the top and right edges of the window */
+  .scene { position: absolute; left: calc(848 * var(--u)); right: calc((1440 * var(--u) - 100vw) / 2); top: calc((810 * var(--u) - 100vh) / 2); width: calc(592 * var(--u) + (100vw - 1440 * var(--u)) / 2); height: calc(691 * var(--u) + (100vh - 810 * var(--u)) / 2); max-width: none; margin: 0; aspect-ratio: auto; }
+  #type-setting-and-imagery h2 { position: absolute; left: calc(110 * var(--u)); top: calc(76 * var(--u)); font-size: calc(18 * var(--u)); }
+  .layout { position: absolute; left: calc(110 * var(--u)); bottom: calc(112 * var(--u)); width: calc(706 * var(--u)); max-width: none; font-size: max(12px, calc(14 * var(--u))); line-height: 1.77; }
+  .layout > div { grid-template-columns: calc(526 * var(--u)) 1fr; column-gap: 0; margin-top: calc(40 * var(--u)); padding-top: calc(20 * var(--u)); }
+  .layout .display { font-size: calc(42 * var(--u)); margin-bottom: calc(18 * var(--u)); max-width: 11em; }
+  .layout .spec { font-size: max(9.5px, calc(10.5 * var(--u))); padding: calc(6 * var(--u)) calc(20 * var(--u)) 0 0; }
 
   #bar { height: 60px; padding: 0 24px 8px; background: none; }
   #bar .home:hover, #bar .menu:hover, #bar .step:hover { opacity: .6; }
