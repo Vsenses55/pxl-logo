@@ -67,7 +67,7 @@ const PXL = (() => {
 
 
   return (svg, settings) => {
-  const opts = { guides: true, guideScale: 1.25, leadIn: 1.4, hover: true, speed: 1, ...settings };
+  const opts = { guides: true, guideScale: 2.4, leadIn: 1.4, hover: true, speed: 1, ...settings };
 
   // ---------- Build the SVG ----------
   const add = (parent, attrs) => {
