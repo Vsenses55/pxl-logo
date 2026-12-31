@@ -81,7 +81,9 @@ h1 b { display: block; font-weight: inherit; }
 
 /* ---------- Page 4: our approach ---------- */
 .words { font-weight: 900; text-transform: uppercase; line-height: .86; font-size: min(14.6vw, 118px); margin: 0 auto 48px -.04em; }
-.words span { color: var(--approach-story); }
+/* Each word on its own line */
+.words b { display: block; font-weight: inherit; }
+.words .story { color: var(--approach-story); }
 
 /* ---------- Pages 8 to 11: drawings of the mark ---------- */
 .art { width: 100%; max-width: 720px; height: auto; margin: 0 auto 48px; overflow: visible; }
@@ -191,11 +193,15 @@ img { display: block; height: auto; }
 @media (prefers-reduced-motion: no-preference) {
   .js .swatches dl { transition: clip-path .75s cubic-bezier(.35, 0, .07, 1) calc(var(--i) * 80ms); clip-path: inset(0); }
   .js .wait .swatches dl { clip-path: inset(0 100% 0 0); }
-  /* The grid draws in from the left */
   /* Cover headline: each word rises a little and fades in, one after the other, as the opening page clears */
   .js h1 b { transition: transform .9s cubic-bezier(.2, .7, .1, 1), opacity .7s ease-out; transition-delay: .25s; }
   .js h1 span + span b { transition-delay: .65s; }
   .intro:not(.leaving) h1 b { transform: translateY(.4em); opacity: 0; transition: none; }
+  /* Page 4: the same move, word by word */
+  .js .words b { transition: transform .9s cubic-bezier(.2, .7, .1, 1), opacity .7s ease-out; transition-delay: calc(.35s + var(--i, 0) * .3s); }
+  .words b:nth-child(2) { --i: 1; } .words b:nth-child(3) { --i: 2; } .words b:nth-child(4) { --i: 3; } .words b:nth-child(5) { --i: 4; }
+  .js .wait .words b { transform: translateY(.4em); opacity: 0; transition: none; }
+  /* The grid draws in from the left */
   .js .grid { transition: clip-path 1.3s cubic-bezier(.35, 0, .07, 1) .1s; clip-path: inset(-200vh -200vw); }
   .js .wait .grid { clip-path: inset(-200vh 100% -200vh -200vw); }
 }
@@ -220,7 +226,8 @@ img { display: block; height: auto; }
 
 /* ---------- Desktop: a sideways deck, one page at a time. --u is one pixel of the 1440 x 810 deck ---------- */
 @media (min-width: 1000px) and (min-height: 540px) and (min-aspect-ratio: 5/4) {
-  :root { --u: min(100vw / 1440, 100vh / 810); --u: min(100vw / 1440, 100dvh / 810); }
+  :root { --u: min(100vw / 1440, 100vh / 810); --u: min(100vw / 1440, 100dvh / 810);
+    --text: max(14px, 14 * var(--u)); --base: calc(112 * var(--u) + .5265 * var(--text)); }   /* --base: from the stage's bottom edge up to the last line of copy, where the drawings end */
   html, body { height: 100%; }
   html { overflow: hidden; overscroll-behavior: none; }
   #deck { height: 100%; display: flex; touch-action: pinch-zoom; transform: translateX(calc(var(--page, 0) * -100%)); transition: transform .65s cubic-bezier(.35, 0, .1, 1); }
@@ -235,7 +242,7 @@ img { display: block; height: auto; }
   #cover-logo { position: absolute; width: calc(130.6 * var(--u)); left: calc(155 * var(--u)); top: calc(94 * var(--u)); margin: 0; }
   #cover h1 { position: absolute; left: calc(160 * var(--u)); bottom: calc(159 * var(--u)); margin: 0 0 0 -.03em; font-size: calc(96 * var(--u)); }
 
-  .grid { position: absolute; left: calc(720 * var(--u)); top: calc(var(--top) * var(--u)); width: calc(720 * var(--u)); height: calc(var(--tall) * var(--u)); max-width: none; margin: 0; }
+  .grid { position: absolute; left: calc(720 * var(--u)); bottom: var(--base); width: calc(720 * var(--u)); height: calc(var(--tall) * var(--u)); max-width: none; margin: 0; }
 
   .swatches { position: absolute; left: calc(110 * var(--u)); top: calc(80 * var(--u)); width: calc(1220 * var(--u)); max-width: none; margin: 0; gap: calc(26 * var(--u)); }
   .swatches dl { height: calc(126 * var(--u)); padding: 0 calc(23 * var(--u)) calc(19 * var(--u)); display: flex; flex-direction: column; justify-content: end; font-size: max(13.5px, calc(14.4 * var(--u))); line-height: 1.42; }
@@ -258,18 +265,18 @@ img { display: block; height: auto; }
   .art { position: absolute; max-width: none; margin: 0; }
   .build { left: calc(109 * var(--u)); top: calc(79 * var(--u)); width: calc(1222 * var(--u)); }
   .beside { display: none; }   /* keeps lines away from the copy */
-  /* The bottom line sits level with the last line of copy */
-  .clear { left: calc(527 * var(--u)); bottom: calc(111 * var(--u) + .5265 * max(14px, 14 * var(--u))); transform: none; max-width: none; width: calc(913 * var(--u)); }
+  /* Centered between the top of the page and the closing line */
+  .clear { --h: 100vh; --h: 100dvh; left: calc(527 * var(--u)); bottom: calc(var(--h) / 4 - 18 * var(--u) + var(--base) / 2); transform: none; max-width: none; width: calc(913 * var(--u)); }
   .clear text { font-size: 14px; }
   #lets-make-it-happen .copy, #brand-inspiration .copy, #behind-the-mark .copy, #clear-space .copy, #symbol .copy { position: absolute; }
   #lets-make-it-happen .copy::before, #brand-inspiration .copy::before, #behind-the-mark .copy::before, #clear-space .copy::before, #symbol .copy::before { inset: 2px -12px 0; border: 0; }
-  /* The lines end above the menu, on a closing line that starts at the drawing's first upright (--from, in deck units) */
-  #lets-make-it-happen::after, #brand-inspiration::after, #behind-the-mark::after, #clear-space::after, #symbol::after { content: ''; position: absolute; left: calc(50% + (var(--from) - 720) * var(--u) - 1px); right: 0; bottom: 0; height: max(64px, calc(50vh - 315 * var(--u))); background: var(--bar); border-top: 1px solid var(--line); }
+  /* The lines end level with the last line of copy, on a closing line that starts at the drawing's first upright (--from, in deck units) */
+  #lets-make-it-happen::after, #brand-inspiration::after, #behind-the-mark::after, #clear-space::after, #symbol::after { content: ''; position: absolute; left: calc(50% + (var(--from) - 720) * var(--u) - 1px); right: 0; bottom: 0; height: calc(50% - 405 * var(--u) + var(--base)); background: var(--bar); border-top: 1px solid var(--line); }
   #lets-make-it-happen, #brand-inspiration { --from: 720; }
   #behind-the-mark { --from: 711.8; }
   #clear-space { --from: 527.5; }
   #symbol { --from: 807.5; }
-  .sym { left: calc(807 * var(--u)); bottom: calc(110.7 * var(--u) + .5265 * max(14px, 14 * var(--u))); transform: none; max-width: none; margin: 0; width: calc(633 * var(--u)); }
+  .sym { left: calc(807 * var(--u)); bottom: calc(var(--base) - 1.3 * var(--u)); transform: none; max-width: none; margin: 0; width: calc(633 * var(--u)); }
 
   .sizes { --s: var(--u); position: absolute; left: calc(786 * var(--u)); top: calc(80 * var(--u)); max-width: none; margin: 0; }
   .sizes p { font-size: max(12px, calc(12 * var(--u))); padding-bottom: calc(8 * var(--u)); }
