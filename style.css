@@ -271,7 +271,7 @@ img { display: block; height: auto; }
   #lets-make-it-happen .copy, #brand-inspiration .copy, #behind-the-mark .copy, #clear-space .copy, #symbol .copy { position: absolute; }
   #lets-make-it-happen .copy::before, #brand-inspiration .copy::before, #behind-the-mark .copy::before, #clear-space .copy::before, #symbol .copy::before { inset: 2px -12px 0; border: 0; }
   /* The lines end level with the last line of copy, on a closing line that starts at the drawing's first upright (--from, in deck units) */
-  #lets-make-it-happen::after, #brand-inspiration::after, #behind-the-mark::after, #clear-space::after, #symbol::after { content: ''; position: absolute; left: calc(50% + (var(--from) - 720) * var(--u) - 1px); right: 0; bottom: 0; height: calc(50% - 405 * var(--u) + var(--base)); background: var(--bar); border-top: 1px solid var(--line); }
+  #lets-make-it-happen::after, #brand-inspiration::after, #behind-the-mark::after, #clear-space::after, #symbol::after { content: ''; position: absolute; left: calc(50% + (var(--from) - 720) * var(--u) - 4px); right: 0; bottom: 0; height: calc(50% - 405 * var(--u) + var(--base)); background: linear-gradient(var(--line), var(--line)) 3.5px 0 / 100% 1px no-repeat var(--bar); }
   #lets-make-it-happen, #brand-inspiration { --from: 720; }
   #behind-the-mark { --from: 711.8; }
   #clear-space { --from: 527.5; }
