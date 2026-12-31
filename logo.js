@@ -31,6 +31,7 @@ const PXL = (() => {
 
   // Guide lines [x1, y1, x2, y2]. Lengths vary on purpose, so they read as loose construction lines.
   // A fifth value makes a line dashed: 0 starts on a full dash, 3 starts on a half dash.
+  const SHRINK = 1.1;                       // seconds the lines take to scale down to size
   const DASH = 6;                           // length of each dash and each gap
   const lines = [
     // horizontal
@@ -67,7 +68,7 @@ const PXL = (() => {
 
 
   return (svg, settings) => {
-  const opts = { guides: true, guideScale: 2.4, leadIn: 1.4, hover: true, speed: 1, ...settings };
+  const opts = { guides: true, guideScale: 3, leadIn: 3.2, hover: true, speed: 1, ...settings };
 
   // ---------- Build the SVG ----------
   const add = (parent, attrs) => {
@@ -86,7 +87,10 @@ const PXL = (() => {
     const dashed = phase !== undefined;
     const el = add(guideLayer, dashed ? { 'stroke-dasharray': DASH } : {});
     const reach = Math.hypot((x1 + x2) / 2 - 960, (y1 + y2) / 2 - 540) / 235;   // 0 at the center, 1 at the edge
-    return { el, x1, y1, x2, y2, phase, dashed, flip: i % 2, len: Math.hypot(x2 - x1, y2 - y1), reach };
+    // The lines draw one after another in three groups: across, down, then diagonal
+    const group = y1 === y2 ? 0 : x1 === x2 ? 1 : 2, nth = lines.slice(0, i).filter(o => (o[1] === o[3] ? 0 : o[0] === o[2] ? 1 : 2) === group).length;
+    const from = [0, .6, 1.3][group] + nth * .1;
+    return { el, x1, y1, x2, y2, phase, dashed, flip: i % 2, len: Math.hypot(x2 - x1, y2 - y1), reach, from };
   });
   // Show a guide between two fractions of its length. The dashes stay in place while the line grows.
   const showGuide = (g, tail, head) => {
@@ -131,13 +135,14 @@ const PXL = (() => {
     const f = (t - lead()) * FPS;
     for (const s of strokes) drawStroke(s, f);
     if (opts.guides) {                      // the lines are drawn larger, then ease to size just before the first color
-      zoom = opts.guideScale + (1 - opts.guideScale) * bezier([.6, 0, .15, 1], (t - (lead() - .85)) / .85);
+      const big = svg.viewBox.baseVal.width < 1000 ? Math.min(opts.guideScale, 2.4) : opts.guideScale;   // upright screens are framed closer already
+      zoom = big + (1 - big) * bezier([.6, 0, .15, 1], (t - (lead() - SHRINK)) / SHRINK);
       guideLayer.setAttribute('transform', `translate(960 540) scale(${zoom}) translate(-960 -540)`);
       thin();
     }
     for (const g of guides) {
       if (!opts.guides) { showGuide(g, 0, 0); continue; }
-      const head = bezier([.5, 0, .1, 1], (t - g.reach * .45) / .9);
+      const head = bezier([.5, 0, .1, 1], (t - g.from) / .8);
       const tail = bezier([.6, 0, .2, 1], (f - LETTERS - 4 - (1 - g.reach) * 8) / 22);
       showGuide(g, tail, head);
     }
@@ -175,6 +180,6 @@ const PXL = (() => {
   svg.querySelector('.hit')?.addEventListener('pointerenter', () => {
     if (opts.hover && !busy && !still.matches) run(seekHover, hoverLength());
   });
-  return { play, stop, seek, duration };
+  return { play, stop, seek, duration, lead };
   };
 })();

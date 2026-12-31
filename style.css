@@ -23,11 +23,11 @@ h2 { font-size: clamp(32px, 9vw, 48px); }
 #cover .stage { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
 #cover-logo { width: 180px; margin: 52px 0 0 -9px; overflow: visible; }
 #cover h1 { font-size: clamp(40px, 12.6vw, 104px); margin-left: -.03em; }
-h1 span { display: block; overflow: clip; overflow-clip-margin: .02em; padding-block: .06em; margin-block: -.06em; }
+h1 span { display: block; }
 h1 b { display: block; font-weight: inherit; }
 
 /* Pages 5 and 6: shapes on a construction grid. Lines turn white where a shape covers them */
-.grid { width: 100%; max-width: 520px; height: auto; margin: 0 auto 48px; overflow: visible; }
+.grid { width: 100%; max-width: 520px; height: auto; margin: 0 auto 60px; overflow: visible; }
 .grid .over { --rule: var(--white); }
 
 .mist { --bar: var(--mist); }
@@ -93,7 +93,8 @@ h1 b { display: block; font-weight: inherit; }
 .clear { width: 88%; max-width: 520px; transform: translateX(2.3%); }
 .sym { width: 66%; max-width: 330px; margin-top: -16px; transform: translateX(6.7%); }
 #lets-make-it-happen .copy, #brand-inspiration .copy, #behind-the-mark .copy, #clear-space .copy, #symbol .copy { position: relative; z-index: 1; }
-#lets-make-it-happen .copy::before, #brand-inspiration .copy::before, #behind-the-mark .copy::before, #clear-space .copy::before, #symbol .copy::before { content: ''; position: absolute; z-index: -1; inset: -20px -100vw -200px; background: var(--bar); }
+#lets-make-it-happen .copy::before, #brand-inspiration .copy::before, #behind-the-mark .copy::before, #clear-space .copy::before, #symbol .copy::before { content: ''; position: absolute; z-index: -1; inset: -60px -100vw -200px; background: var(--bar); border-top: 1px solid var(--line); }   /* the line closes the drawing */
+.build, .clear, .sym { margin-bottom: 84px; }
 .clear text { font: 600 32px Montserrat, sans-serif; fill: var(--quiet); text-anchor: middle; dominant-baseline: central; }
 
 .sizes { --s: calc((min(100vw, 768px) - 48px) / 544); max-width: 720px; margin: 0 auto 48px; display: grid; gap: calc(44 * var(--s)); }
@@ -181,8 +182,9 @@ img { display: block; height: auto; }
 .ink path { fill: none; stroke-width: 16.4; stroke-linecap: round; stroke-linejoin: round; transition: stroke .22s; }
 .ink.white path { stroke: var(--white) !important; }
 .hit { fill: none; pointer-events: all; }
-#enter { --below: calc(24px + min(100vw / 1920, 100vh / 1080) * 150); position: absolute; left: 50%; top: calc(50% + var(--below)); transform: translateX(-50%); min-height: 48px; padding: 0 28px; border-radius: 24px; background: var(--white); box-shadow: 0 1px 3px rgb(0 0 0 / .1); color: var(--black); font-size: 13px; font-weight: 700; letter-spacing: .03em; white-space: nowrap; transition: background .2s, color .2s; }
+#enter { --below: calc(24px + min(100vw / 1920, 100vh / 1080) * 150); position: absolute; left: 50%; top: calc(50% + var(--below)); transform: translateX(-50%); min-height: 48px; padding: 0 28px; border-radius: 24px; background: var(--white); box-shadow: 0 1px 3px rgb(0 0 0 / .1); color: var(--black); font-size: 13px; font-weight: 700; letter-spacing: .03em; white-space: nowrap; transition: background .2s, color .2s, opacity .8s; }
 #pxl.close ~ #enter { --below: calc(24px + 22vw); }
+.drawing #enter { opacity: 0; visibility: hidden; transition: none; }
 #enter:hover { background: var(--black); color: var(--white); }
 
 /* ---------- Arrivals: shapes move in the first time a page is shown ---------- */
@@ -190,6 +192,10 @@ img { display: block; height: auto; }
   .js .swatches dl { transition: clip-path .75s cubic-bezier(.35, 0, .07, 1) calc(var(--i) * 80ms); clip-path: inset(0); }
   .js .wait .swatches dl { clip-path: inset(0 100% 0 0); }
   /* The grid draws in from the left */
+  /* Cover headline: each word rises a little and fades in, one after the other, as the opening page clears */
+  .js h1 b { transition: transform .9s cubic-bezier(.2, .7, .1, 1), opacity .7s ease-out; transition-delay: .25s; }
+  .js h1 span + span b { transition-delay: .65s; }
+  .intro:not(.leaving) h1 b { transform: translateY(.4em); opacity: 0; transition: none; }
   .js .grid { transition: clip-path 1.3s cubic-bezier(.35, 0, .07, 1) .1s; clip-path: inset(-200vh -200vw); }
   .js .wait .grid { clip-path: inset(-200vh 100% -200vh -200vw); }
 }
@@ -256,8 +262,13 @@ img { display: block; height: auto; }
   .clear { left: calc(527 * var(--u)); bottom: calc(111 * var(--u) + .5265 * max(14px, 14 * var(--u))); transform: none; max-width: none; width: calc(913 * var(--u)); }
   .clear text { font-size: 14px; }
   #lets-make-it-happen .copy, #brand-inspiration .copy, #behind-the-mark .copy, #clear-space .copy, #symbol .copy { position: absolute; }
-  #lets-make-it-happen .copy::before, #brand-inspiration .copy::before, #behind-the-mark .copy::before, #clear-space .copy::before, #symbol .copy::before { inset: 2px -12px 0; }
-  #lets-make-it-happen::after, #brand-inspiration::after, #behind-the-mark::after, #clear-space::after, #symbol::after { content: ''; position: absolute; right: 24px; bottom: 0; width: 280px; height: 56px; background: var(--bar); }   /* keeps the lines out of the menu */
+  #lets-make-it-happen .copy::before, #brand-inspiration .copy::before, #behind-the-mark .copy::before, #clear-space .copy::before, #symbol .copy::before { inset: 2px -12px 0; border: 0; }
+  /* The lines end above the menu, on a closing line that starts at the drawing's first upright (--from, in deck units) */
+  #lets-make-it-happen::after, #brand-inspiration::after, #behind-the-mark::after, #clear-space::after, #symbol::after { content: ''; position: absolute; left: calc(50% + (var(--from) - 720) * var(--u) - 1px); right: 0; bottom: 0; height: max(64px, calc(50vh - 315 * var(--u))); background: var(--bar); border-top: 1px solid var(--line); }
+  #lets-make-it-happen, #brand-inspiration { --from: 720; }
+  #behind-the-mark { --from: 711.8; }
+  #clear-space { --from: 527.5; }
+  #symbol { --from: 807.5; }
   .sym { left: calc(807 * var(--u)); bottom: calc(110.7 * var(--u) + .5265 * max(14px, 14 * var(--u))); transform: none; max-width: none; margin: 0; width: calc(633 * var(--u)); }
 
   .sizes { --s: var(--u); position: absolute; left: calc(786 * var(--u)); top: calc(80 * var(--u)); max-width: none; margin: 0; }

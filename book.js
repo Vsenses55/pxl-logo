@@ -131,12 +131,13 @@ for (const toc of [$('toc'), $('book-toc')]) toc.addEventListener('click', e => 
   go(find(a.getAttribute('href')), true);
 });
 
-// ---------- Pages 5 and 6: every few seconds one shape glides to another cell of the grid ----------
-const CELL = 90, REST = 1500, GLIDE = 1100;    // grid units, milliseconds
-for (const svg of document.querySelectorAll('.grid')) {
-  // The white lines show through a copy of the shapes, so each shape and its copy move together
+// ---------- Pages 5, 6, 10 and 11: every few seconds one shape glides to another cell of the grid ----------
+const REST = 1500, GLIDE = 1100;    // milliseconds
+for (const svg of document.querySelectorAll('[data-cell]')) {
+  const CELL = +svg.dataset.cell;
+  // On pages 5 and 6 the white lines show through a copy of the shapes, so each shape and its copy move together
   const shapes = [...svg.querySelectorAll('.shapes > *')], copies = shapes.map(s => s.cloneNode());
-  svg.querySelector('clipPath').append(...copies);
+  svg.querySelector('clipPath')?.append(...copies);
   const movers = shapes.flatMap((s, i) => {
     if (!s.dataset.path) return [];
     const [x, y] = s.tagName === 'rect' ? ['x', 'y'] : ['cx', 'cy'];
@@ -200,7 +201,7 @@ const coverLogo = PXL($('cover-logo'), { guides: false });
 coverLogo.seek(coverLogo.duration());
 
 const stage = $('pxl'), FADE = 350;          // milliseconds
-let logo, timer;
+let logo, timer, reveal;
 // Same framing as the approved animation on wide windows; closer in on upright screens so the logo isn't tiny
 function frame() {
   const upright = innerWidth < innerHeight, size = innerWidth < 600 ? 620 : 900;
@@ -217,7 +218,12 @@ function playIntro() {
   root.classList.add('intro');
   deck.inert = bar.inert = true;
   logo ??= PXL(stage);                      // hovering or tapping the logo replays the letters
-  if (still.matches) logo.stop(logo.duration()); else logo.play();
+  if (still.matches) { logo.stop(logo.duration()); return; }
+  logo.play();
+  // The button waits until the lines have drawn and scaled down
+  clearTimeout(reveal);
+  root.classList.add('drawing');
+  reveal = setTimeout(() => root.classList.remove('drawing'), logo.lead() * 1000);
 }
 function leaveIntro() {
   if (root.classList.contains('leaving')) return;
