@@ -67,7 +67,7 @@ const PXL = (() => {
   };
 
 
-  return (svg, settings) => {
+  const create = (svg, settings) => {
   const opts = { guides: true, guideScale: 3, leadIn: 3.2, hover: true, speed: 1, ...settings };
 
   // ---------- Build the SVG ----------
@@ -120,6 +120,7 @@ const PXL = (() => {
   // ---------- Draw one moment (t in seconds) ----------
   const lead = () => opts.guides ? opts.leadIn : 0;
   const duration = () => lead() + (END + (opts.guides ? 10 : 0)) / FPS;
+  let shown = 0, pulling = false;           // the moment on screen, in frames; pulling: the first part of a hover replay
   function drawStroke(s, f) {               // f: frames since the first color appears
     const settle = bezier([.4, 0, .4, 1], (f - SETTLE) / (END - SETTLE));
     const at = start => {
@@ -132,7 +133,8 @@ const PXL = (() => {
     trim(s.el, tail, gone ? 0 : Math.min(at(s.at), s.len), 999);
   }
   function seek(t) {
-    const f = (t - lead()) * FPS;
+    const f = shown = (t - lead()) * FPS;
+    pulling = false;
     for (const s of strokes) drawStroke(s, f);
     if (opts.guides) {                      // the lines are drawn larger, then ease to size just before the first color
       const big = svg.viewBox.baseVal.width < 1000 ? Math.min(opts.guideScale, 2.4) : opts.guideScale;   // upright screens are framed closer already
@@ -152,6 +154,8 @@ const PXL = (() => {
   const hoverLength = () => (PULL + END) / FPS;
   function seekHover(t) {
     const f = t * FPS;
+    pulling = f < PULL;
+    shown = pulling ? f : f - PULL;
     for (const s of strokes) {
       if (f >= PULL) drawStroke(s, f - PULL);
       else if (!s.tail) trim(s.el, 0, s.len * (1 - bezier([.5, 0, .5, 1], f / PULL)), 999);   // letters draw back in
@@ -173,6 +177,14 @@ const PXL = (() => {
     draw(0);
     raf = requestAnimationFrame(tick);
   }
+  // Runs the letters backwards until the four lines of the X meet in the center, from whatever is on screen
+  function close(done) {
+    const from = Math.min(shown, END), finish = () => { busy = true; done(); };   // stays busy, so hovering can't restart it
+    if (pulling) run(t => seekHover(from / FPS + t), (PULL - from) / FPS, finish);
+    else if (from <= 0) run(() => {}, .3, finish);        // only the guide lines so far: they fade out
+    else if (from < LETTERS) run(t => { for (const s of strokes) drawStroke(s, from + t * FPS * 2); }, (LETTERS - from) / FPS / 2, finish);   // the colored lines are already on their way to the center
+    else run(t => { for (const s of strokes) drawStroke(s.id === 'p' || s.id === 'l' ? { ...s, from: 0 } : s, from - t * FPS); }, (from - LETTERS) / FPS, finish);
+  }
   const play = done => run(seek, duration(), done);
   function stop(t) { cancelAnimationFrame(raf); busy = false; seek(t); }
 
@@ -180,6 +192,7 @@ const PXL = (() => {
   svg.querySelector('.hit')?.addEventListener('pointerenter', () => {
     if (opts.hover && !busy && !still.matches) run(seekHover, hoverLength());
   });
-  return { play, stop, seek, duration, lead };
+  return { play, stop, close, seek, duration, lead };
   };
+  return Object.assign(create, { bezier });
 })();

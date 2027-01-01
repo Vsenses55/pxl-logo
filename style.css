@@ -173,10 +173,9 @@ img { display: block; height: auto; }
 .layout .spec { font-size: 11px; font-weight: 600; line-height: 1.3; text-align: right; text-transform: uppercase; color: var(--quiet); padding-top: 6px; }
 
 /* ---------- Intro ---------- */
-#intro { position: fixed; inset: 0; z-index: 10; display: none; place-items: center; background: var(--intro); overflow: hidden; transition: opacity .35s; }
+#intro { position: fixed; inset: 0; z-index: 10; display: none; place-items: center; background: var(--intro); overflow: hidden; }
 .intro #intro { display: grid; }
 .intro #bar { opacity: 0; }
-.leaving #intro { opacity: 0; }
 .leaving #bar { opacity: 1; }
 #pxl { overflow: visible; width: min(100vw, calc(100vh * 16 / 9)); width: min(100vw, calc(100dvh * 16 / 9)); aspect-ratio: 16 / 9; }
 #pxl.close { width: 100vw; aspect-ratio: 1; }
@@ -187,6 +186,8 @@ img { display: block; height: auto; }
 #enter { --below: calc(24px + min(100vw / 1920, 100vh / 1080) * 150); position: absolute; left: 50%; top: calc(50% + var(--below)); transform: translateX(-50%); min-height: 48px; padding: 0 28px; border-radius: 24px; background: var(--white); box-shadow: 0 1px 3px rgb(0 0 0 / .1); color: var(--black); font-size: 13px; font-weight: 700; letter-spacing: .03em; white-space: nowrap; transition: background .2s, color .2s, opacity .8s; }
 #pxl.close ~ #enter { --below: calc(24px + 22vw); }
 .drawing #enter { opacity: 0; visibility: hidden; transition: none; }
+.closing #enter { opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s; }
+.closing .guides { opacity: 0; transition: opacity .3s; }
 #enter:hover { background: var(--black); color: var(--white); }
 
 /* ---------- Arrivals: shapes move in the first time a page is shown ---------- */

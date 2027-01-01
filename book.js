@@ -200,8 +200,8 @@ for (const group of document.querySelectorAll('.contrast')) for (const box of gr
 const coverLogo = PXL($('cover-logo'), { guides: false });
 coverLogo.seek(coverLogo.duration());
 
-const stage = $('pxl'), FADE = 350;          // milliseconds
-let logo, timer, reveal;
+const stage = $('pxl');
+let logo, reveal, opening = 0;
 // Same framing as the approved animation on wide windows; closer in on upright screens so the logo isn't tiny
 function frame() {
   const upright = innerWidth < innerHeight, size = innerWidth < 600 ? 620 : 900;
@@ -211,10 +211,11 @@ function frame() {
 addEventListener('resize', frame);
 
 function playIntro() {
-  clearTimeout(timer);
+  cancelAnimationFrame(opening);
+  intro.style.clipPath = '';
   go(0, true);
   frame();
-  root.classList.remove('leaving');
+  root.classList.remove('closing', 'leaving');
   root.classList.add('intro');
   deck.inert = bar.inert = true;
   logo ??= PXL(stage);                      // hovering or tapping the logo replays the letters
@@ -225,14 +226,42 @@ function playIntro() {
   root.classList.add('drawing');
   reveal = setTimeout(() => root.classList.remove('drawing'), logo.lead() * 1000);
 }
-function leaveIntro() {
-  if (root.classList.contains('leaving')) return;
-  root.classList.add('leaving');
+// The button hides, the logo runs backwards into the center of the X, and a small square there grows into the cover.
+// The square is a hole in the opening page, so the cover itself shows through it.
+const DOT = 8, APPEAR = 140, HOLD = 160, GROW = 1200;   // half the square's width in the logo's units, then milliseconds
+function hole(half) {                       // half: from the square's center to its corners, in pixels
+  const m = stage.getScreenCTM(), x = m.a * 960 + m.e, y = m.d * 540 + m.f;
+  const side = half / .6206, r = side * .209, d = side * Math.SQRT1_2, c = r * Math.SQRT1_2;   // rounded like the end of the logo's strokes
+  const p = [[-d, 0], [0, -d], [d, 0], [0, d]].map(([a, b], i) => {
+    const [s, t] = [[1, 1], [-1, 1], [-1, -1], [1, -1]][i], flat = a !== 0;
+    const from = [x + a + s * c, y + b + t * c], to = flat ? [x + a + s * c, y + b - t * c] : [x + a - s * c, y + b + t * c];
+    return `${i ? 'L' : 'M'}${from}A${r} ${r} 0 0 1 ${to}`;
+  }).join('');
+  intro.style.clipPath = `path(evenodd, "M0 0H${innerWidth}V${innerHeight}H0Z${p}Z")`;
+}
+function openCover() {
+  const begin = performance.now();
+  const tick = now => {
+    const t = now - begin, dot = DOT * stage.getScreenCTM().a;
+    const k = PXL.bezier([.55, 0, .45, 1], (t - APPEAR - HOLD) / GROW), full = (innerWidth + innerHeight) * .53;   // past every corner of the window
+    hole(k ? dot + (full - dot) * k : Math.max(.01, dot * PXL.bezier([.2, .6, .3, 1], t / APPEAR)));
+    if (k > .6) { root.classList.add('leaving'); deck.inert = bar.inert = false; }   // the headline and the menu come in
+    if (k < 1) opening = requestAnimationFrame(tick); else endIntro();
+  };
+  opening = requestAnimationFrame(tick);
+}
+function endIntro() {
   deck.inert = bar.inert = false;
-  timer = setTimeout(() => {
-    root.classList.remove('intro', 'leaving');
-    logo.stop(logo.duration());
-  }, still.matches ? 0 : FADE);
+  root.classList.remove('intro', 'closing', 'leaving', 'drawing');
+  intro.style.clipPath = '';
+  logo.stop(logo.duration());
+}
+function leaveIntro() {
+  if (root.classList.contains('closing')) return;
+  if (still.matches) { endIntro(); return; }
+  clearTimeout(reveal);
+  root.classList.add('closing');
+  logo.close(openCover);
 }
 $('enter').onclick = leaveIntro;
 addEventListener('keydown', e => {          // the right arrow also opens the book

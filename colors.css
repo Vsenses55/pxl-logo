@@ -19,7 +19,7 @@
 
 /* One-off colors: these follow the brand colors above until you give them their own value. */
 :root {
-  --cover-background: var(--red);
+  --cover-background: var(--night);
   --approach-story:   var(--red);
   --happen-blocks:     var(--black);
   --happen-red:        var(--red);
