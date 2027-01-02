@@ -57,7 +57,7 @@ const find = hash => pages.findIndex(p => '#' + p.id === hash);
 const middle = new IntersectionObserver(list => isDeck.matches || list.forEach(e => e.isIntersecting && show(pages.indexOf(e.target))), { rootMargin: '-50% -49.9% -49.9% -50%' });
 // Shapes move in when a page is first shown
 const arrive = new IntersectionObserver(list => list.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.remove('wait'); arrive.unobserve(e.target); }
+  if (e.isIntersecting) { e.target.classList.remove('wait'); e.target.dispatchEvent(new Event('arrive')); arrive.unobserve(e.target); }
 }), { threshold: .2 });
 for (const p of pages) { p.classList.add('wait'); middle.observe(p); arrive.observe(p); }
 
@@ -161,6 +161,22 @@ for (const svg of document.querySelectorAll('[data-cell]')) {
     return [{ path, put, at: 0 }];
   });
   let turn = 0, raf = 0, wake = 0, run = 0;
+  // Page 5: the squares rise one after another, up the steps and then the colored ones
+  const build = 'build' in svg.dataset && !still.matches, FIRST = 450, EACH = 130, RISE = 450;   // milliseconds
+  if (build) {
+    const rise = (i, k) => { for (const el of [shapes[i], copies[i]]) { el.setAttribute('height', CELL * k); el.setAttribute('y', bottoms[i] - CELL * k); } };
+    const bottoms = shapes.map(s => +s.getAttribute('y') + CELL);
+    shapes.forEach((_, i) => rise(i, 0));
+    svg.closest('.page').addEventListener('arrive', () => {
+      const start = performance.now();
+      const frame = now => {
+        const t = now - start - FIRST;
+        shapes.forEach((_, i) => rise(i, 1 - (1 - Math.min(1, Math.max(0, (t - i * EACH) / RISE))) ** 3));
+        if (t < shapes.length * EACH + RISE) requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    }, { once: true });
+  }
   const ease = t => t < .5 ? 8 * t ** 4 : 1 - 8 * (1 - t) ** 4;
   const move = () => {
     const m = movers[turn++ % movers.length], a = m.path[m.at], b = m.path[m.at = (m.at + 1) % m.path.length], start = performance.now(), id = run;
@@ -174,7 +190,7 @@ for (const svg of document.querySelectorAll('[data-cell]')) {
   // Runs only while the page is on screen; a glide under way finishes first
   new IntersectionObserver(([e]) => {
     run++; clearTimeout(wake);
-    if (e.isIntersecting && !still.matches) wake = setTimeout(move, 1800);
+    if (e.isIntersecting && !still.matches) wake = setTimeout(move, build ? FIRST + shapes.length * EACH + RISE + 900 : 1800);
   }, { threshold: .3 }).observe(svg.closest('.page'));
 }
 
@@ -243,7 +259,7 @@ function playIntro() {
 }
 // The button hides, the logo runs backwards into the center of the X, and a small square there grows into the cover.
 // The square is a hole in the opening page, so the cover itself shows through it.
-const DOT = 8, APPEAR = 160, HOLD = 260, GROW = 1700;   // half the square's width in the logo's units, then milliseconds
+const DOT = 8, APPEAR = 160, HOLD = 160, GROW = 1700;   // half the square's width in the logo's units, then milliseconds
 function hole(half) {                       // half: from the square's center to its corners, in pixels
   const m = stage.getScreenCTM(), x = m.a * 960 + m.e, y = m.d * 540 + m.f;
   const side = half / .6206, r = side * .209, d = side * Math.SQRT1_2, c = r * Math.SQRT1_2;   // rounded like the end of the logo's strokes
@@ -258,10 +274,9 @@ function openCover() {
   const begin = performance.now();
   const tick = now => {
     const t = now - begin, dot = DOT * stage.getScreenCTM().a;
-    const k = PXL.bezier([.7, 0, .16, 1], (t - APPEAR - HOLD) / GROW), full = (innerWidth + innerHeight) * .505;   // just past the corners of the window, so the slow end of the move is seen
-    const small = dot * (1 - .35 * PXL.bezier([.4, 0, .6, 1], (t - APPEAR) / HOLD));   // it draws in a little first, then opens
-    hole(Math.max(.01, k ? small + (full - small) * k : small * PXL.bezier([.2, .6, .3, 1], t / APPEAR)));
-    if (k > .8) { root.classList.add('leaving'); deck.inert = bar.inert = false; }   // the headline and the menu come in
+    const k = PXL.bezier([.25, .5, .35, 1], (t - APPEAR - HOLD) / GROW), full = (innerWidth + innerHeight) * .515;   // eases out: opens at once, then slows until it clears the corners of the window
+    hole(Math.max(.01, k ? dot + (full - dot) * k : dot * PXL.bezier([.2, .6, .3, 1], t / APPEAR)));
+    if (k > .88) { root.classList.add('leaving'); deck.inert = bar.inert = false; }   // the headline and the menu come in
     if (k < 1) opening = requestAnimationFrame(tick); else endIntro();
   };
   opening = requestAnimationFrame(tick);

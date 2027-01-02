@@ -14,6 +14,7 @@
   --copy:  #434343;
   --quiet: #767676;   /* captions and small labels */
   --line:  #d9dade;   /* construction lines and boxes */
+  --line-on-mist: #d3d4d8;   /* the same, on the brand mark pages: a touch darker, so it looks equally strong there */
   --disc:  #ebebeb;   /* clear space circles */
 }
 

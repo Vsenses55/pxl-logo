@@ -30,7 +30,7 @@ h1 b { display: block; font-weight: inherit; }
 .grid { width: 100%; max-width: 520px; height: auto; margin: 0 auto 60px; overflow: visible; }
 .grid .over { --rule: var(--white); }
 
-.mist { --bar: var(--mist); }
+.mist { --bar: var(--mist); --line: var(--line-on-mist); }
 .swatches { display: grid; gap: 14px; max-width: 600px; margin: 0 auto 48px; }
 .swatches dl { background: var(--c); color: var(--white); padding: 56px 22px 18px; line-height: 1.5; font-size: 15px; }
 .swatches div { display: flex; }
@@ -72,7 +72,7 @@ h1 b { display: block; font-weight: inherit; }
 
 /* ---------- Page 2: contents ---------- */
 .index h2 { font-size: 30px; }
-.index .sub { margin: 28px 0 10px; font-size: 22px; font-weight: 900; line-height: .96; text-transform: uppercase; }
+.index .sub { margin: 28px 0 10px; font-size: 14px; font-weight: 800; line-height: .96; text-transform: uppercase; }
 .index .toc { display: grid; gap: 26px; }
 
 /* ---------- Section openers ---------- */
@@ -91,6 +91,7 @@ h1 b { display: block; font-weight: inherit; }
 /* ---------- Pages 8 to 11: drawings of the mark ---------- */
 .art { width: 100%; max-width: 720px; height: auto; margin: 0 auto 48px; overflow: visible; }
 .rule { fill: none; stroke: var(--rule, var(--line)); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.flat { shape-rendering: crispEdges; }   /* level and upright lines land on whole pixels, so they all have the same weight */
 .fill { fill: var(--disc); }
 .dash { stroke-dasharray: 6; }   /* the same lines are dashed in the logo animation */
 /* Line drawings (pages 5, 6, 8, 10 and 11): the lines run to the edges of the page and break around the text. A line closes the top */
@@ -207,8 +208,8 @@ img { display: block; height: auto; }
   .js .wait .words b { transform: translateY(.4em); opacity: 0; transition: none; }
   .js .frame { transition: clip-path 1.5s cubic-bezier(.35, 0, .07, 1) .1s; clip-path: inset(-200vh -100vw); }
   .js .wait .frame { clip-path: inset(-200vh 60vw -200vh -100vw); }
-  /* Small header on page 4: its letters fade in one at a time, in random order (--d, set in book.js) */
-  .js [data-letters] i { transition: opacity .5s ease-out calc(.5s + var(--d) * 1.3s); }
+  /* Small header on page 4: its letters appear one at a time, in random order (--d, set in book.js) */
+  .js [data-letters] i { transition: opacity 0s calc(.5s + var(--d) * .7s); }
   .js .wait [data-letters] i { opacity: 0; transition: none; }
   /* The grid draws in from the left */
   .js .grid { transition: clip-path 1.3s cubic-bezier(.35, 0, .07, 1) .1s; clip-path: inset(-200vh -200vw); }
@@ -258,7 +259,7 @@ img { display: block; height: auto; }
   .swatches dt { width: 3.25em; }
 
   .index h2 { position: absolute; left: calc(109 * var(--u)); top: calc(76 * var(--u)); width: calc(372 * var(--u)); font-size: calc(30 * var(--u)); padding-bottom: calc(20 * var(--u)); border-bottom: 3px solid; }
-  .index .sub { position: absolute; left: calc(559 * var(--u)); right: calc(135 * var(--u)); top: calc(76 * var(--u)); margin: 0; height: calc(77.6 * var(--u) + 3px); border-bottom: 3px solid; display: flex; align-items: end; padding-bottom: calc(21.3 * var(--u)); font-size: calc(24 * var(--u)); }
+  .index .sub { position: absolute; left: calc(559 * var(--u)); right: calc(135 * var(--u)); top: calc(76 * var(--u)); margin: 0; height: calc(77.6 * var(--u) + 3px); border-bottom: 3px solid; display: flex; align-items: end; padding-bottom: calc(22.4 * var(--u)); font-size: max(13px, calc(14.5 * var(--u))); }
   .index .toc { position: absolute; left: calc(559 * var(--u)); right: calc(135 * var(--u)); top: calc(186 * var(--u)); display: block; columns: 2; column-gap: calc(58 * var(--u)); }
   .index .toc section { border-top: 0; padding: 0 0 calc(30 * var(--u)); }
   .index .toc section:nth-child(even), .index .toc section:nth-child(5) { border-top: 1px solid; padding-top: calc(22 * var(--u)); }
@@ -281,7 +282,7 @@ img { display: block; height: auto; }
   #lets-make-it-happen .copy::before, #brand-inspiration .copy::before, #behind-the-mark .copy::before, #clear-space .copy::before, #symbol .copy::before, #our-approach .copy::before { inset: 2px -12px 0; border: 0; }
   #our-approach .copy::before { content: ''; position: absolute; z-index: -1; background: var(--bar); }
   /* The lines end level with the last line of copy, on a closing line that starts at the drawing's first upright (--from, in deck units) */
-  #lets-make-it-happen::after, #brand-inspiration::after, #behind-the-mark::after, #clear-space::after, #symbol::after { content: ''; position: absolute; left: calc(50% + (var(--from) - 720) * var(--u) - 4px); right: 0; bottom: 0; height: calc(50% - 405 * var(--u) + var(--base)); background: linear-gradient(var(--line), var(--line)) 3.5px 0 / 100% 1px no-repeat var(--bar); }
+  #lets-make-it-happen::after, #brand-inspiration::after, #behind-the-mark::after, #clear-space::after, #symbol::after { content: ''; position: absolute; left: calc(50% + (var(--from) - 720) * var(--u) - 4px); right: 0; bottom: 0; height: calc(50% - 405 * var(--u) + var(--base) + 1px); background: linear-gradient(var(--line), var(--line)) 3.5px 0 / 100% 1px no-repeat var(--bar); }
   #lets-make-it-happen, #brand-inspiration { --from: 720; }
   #behind-the-mark { --from: 711.8; }
   #clear-space { --from: 527.5; }
