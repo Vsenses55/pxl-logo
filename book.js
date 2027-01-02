@@ -9,6 +9,21 @@ root.classList.add('js');
 // The contents panel lists the same pages as the Contents page
 $('toc').append(...$('book-toc').cloneNode(true).children);
 
+// Headers marked data-letters are split into letters, each with its own turn. Screen readers still get the whole words
+for (const h of document.querySelectorAll('[data-letters]')) {
+  h.setAttribute('aria-label', h.innerHTML.replace(/<br>/g, ' '));
+  const letters = [];
+  for (const n of [...h.childNodes]) if (n.nodeType === 3) n.replaceWith(...[...n.data].map(a => {
+    const i = document.createElement('i');
+    i.textContent = a; i.ariaHidden = 'true';
+    letters.push(i);
+    return i;
+  }));
+  const turns = letters.map((_, i) => i);
+  for (let i = turns.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [turns[i], turns[k]] = [turns[k], turns[i]]; }
+  letters.forEach((l, i) => l.style.setProperty('--d', turns[i] / (letters.length - 1)));
+}
+
 // ---------- Moving between pages ----------
 let current = -1;
 const indexLinks = $('book-toc'), indexPage = pages.indexOf(indexLinks.closest('.page'));
@@ -228,7 +243,7 @@ function playIntro() {
 }
 // The button hides, the logo runs backwards into the center of the X, and a small square there grows into the cover.
 // The square is a hole in the opening page, so the cover itself shows through it.
-const DOT = 8, APPEAR = 140, HOLD = 160, GROW = 1200;   // half the square's width in the logo's units, then milliseconds
+const DOT = 8, APPEAR = 160, HOLD = 260, GROW = 1700;   // half the square's width in the logo's units, then milliseconds
 function hole(half) {                       // half: from the square's center to its corners, in pixels
   const m = stage.getScreenCTM(), x = m.a * 960 + m.e, y = m.d * 540 + m.f;
   const side = half / .6206, r = side * .209, d = side * Math.SQRT1_2, c = r * Math.SQRT1_2;   // rounded like the end of the logo's strokes
@@ -243,9 +258,10 @@ function openCover() {
   const begin = performance.now();
   const tick = now => {
     const t = now - begin, dot = DOT * stage.getScreenCTM().a;
-    const k = PXL.bezier([.55, 0, .45, 1], (t - APPEAR - HOLD) / GROW), full = (innerWidth + innerHeight) * .53;   // past every corner of the window
-    hole(k ? dot + (full - dot) * k : Math.max(.01, dot * PXL.bezier([.2, .6, .3, 1], t / APPEAR)));
-    if (k > .6) { root.classList.add('leaving'); deck.inert = bar.inert = false; }   // the headline and the menu come in
+    const k = PXL.bezier([.7, 0, .16, 1], (t - APPEAR - HOLD) / GROW), full = (innerWidth + innerHeight) * .505;   // just past the corners of the window, so the slow end of the move is seen
+    const small = dot * (1 - .35 * PXL.bezier([.4, 0, .6, 1], (t - APPEAR) / HOLD));   // it draws in a little first, then opens
+    hole(Math.max(.01, k ? small + (full - small) * k : small * PXL.bezier([.2, .6, .3, 1], t / APPEAR)));
+    if (k > .8) { root.classList.add('leaving'); deck.inert = bar.inert = false; }   // the headline and the menu come in
     if (k < 1) opening = requestAnimationFrame(tick); else endIntro();
   };
   opening = requestAnimationFrame(tick);
